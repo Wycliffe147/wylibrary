@@ -10930,6 +10930,15 @@
     "id": "f9ca60d7c3"
   },
   {
+    "name": "2019 MANEB MSCE Chemistry Paper I.pdf",
+    "path": "Exams/Chemistry/2019 MANEB MSCE Chemistry Paper I.pdf",
+    "size": 2883169,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f6b8e6c963"
+  },
+  {
     "name": "2019 MSCE Chemistry Paper I Mock Exam.pdf",
     "path": "Exams/Chemistry/2019 MSCE Chemistry Paper I Mock Exam.pdf",
     "size": 246412,
@@ -10970,6 +10979,15 @@
     "id": "f236f8dd29"
   },
   {
+    "name": "2019-2026 MANEB MSCE Chemistry Paper II Past Papers Compilation.pdf",
+    "path": "Exams/Chemistry/2019-2026 MANEB MSCE Chemistry Paper II Past Papers Compilation.pdf",
+    "size": 7820281,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f8fabbe247"
+  },
+  {
     "name": "2019_Chemistry_mock_paper_2_(practical).pdf",
     "path": "Exams/Chemistry/2019_Chemistry_mock_paper_2_(practical).pdf",
     "size": 318359,
@@ -10992,6 +11010,15 @@
     "repo": "e-library-media-2",
     "bucket": 2,
     "id": "f452744937"
+  },
+  {
+    "name": "2020 MANEB MSCE Chemistry Paper I.pdf",
+    "path": "Exams/Chemistry/2020 MANEB MSCE Chemistry Paper I.pdf",
+    "size": 2235927,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f60648b727"
   },
   {
     "name": "2020 Mbomba Secondary School Chemistry Mock Exam.pdf",
@@ -14228,6 +14255,24 @@
     "level": "msce"
   },
   {
+    "name": "2006-2026 MSCE Computer Studies Paper I Past Papers Compilation.pdf",
+    "path": "Exams/Computer Studies/2006-2026 MSCE Computer Studies Paper I Past Papers Compilation.pdf",
+    "size": 16214400,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f08ebe5087"
+  },
+  {
+    "name": "2006-2026 MSCE Computer Studies Paper II Past Papers Compilation.pdf",
+    "path": "Exams/Computer Studies/2006-2026 MSCE Computer Studies Paper II Past Papers Compilation.pdf",
+    "size": 9201551,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "fb748876ba"
+  },
+  {
     "name": "2007 MANEB MSCE Computer Studies Paper I.pdf",
     "path": "Exams/Computer Studies/2007 MANEB MSCE Computer Studies Paper I.pdf",
     "size": 3993650,
@@ -14633,6 +14678,51 @@
     "level": "msce"
   },
   {
+    "name": "2010 MANEB MSCE English Paper I.pdf",
+    "path": "Exams/English/2010 MANEB MSCE English Paper I.pdf",
+    "size": 1719061,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f5fb4b7b0d"
+  },
+  {
+    "name": "2010-2026 MANEB MSCE English Paper II Past Papers Compilation.pdf",
+    "path": "Exams/English/2010-2026 MANEB MSCE English Paper II Past Papers Compilation.pdf",
+    "size": 8154700,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f88d793736"
+  },
+  {
+    "name": "2011 MANEB MSCE English Paper I.pdf",
+    "path": "Exams/English/2011 MANEB MSCE English Paper I.pdf",
+    "size": 2733153,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f784f92766"
+  },
+  {
+    "name": "2012 MANEB MSCE English Paper I.pdf",
+    "path": "Exams/English/2012 MANEB MSCE English Paper I.pdf",
+    "size": 2090480,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "fbe0b13d03"
+  },
+  {
+    "name": "2012 MANEB MSCE English Paper III.pdf",
+    "path": "Exams/English/2012 MANEB MSCE English Paper III.pdf",
+    "size": 2055861,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "ff3f4c48b1"
+  },
+  {
     "name": "2013 MANEB JCE English Paper I.pdf",
     "path": "Exams/English/2013 MANEB JCE English Paper I.pdf",
     "size": 2197508,
@@ -14641,12 +14731,84 @@
     "id": "f6ae77a1e2"
   },
   {
+    "name": "2013 MANEB MSCE English Paper I.pdf",
+    "path": "Exams/English/2013 MANEB MSCE English Paper I.pdf",
+    "size": 2082679,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f622403c50"
+  },
+  {
+    "name": "2014 MANEB MSCE English Paper III.pdf",
+    "path": "Exams/English/2014 MANEB MSCE English Paper III.pdf",
+    "size": 1692479,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f0d95d2f14"
+  },
+  {
+    "name": "2015 MANEB MSCE English Paper I.pdf",
+    "path": "Exams/English/2015 MANEB MSCE English Paper I.pdf",
+    "size": 1694978,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f83f9a5aec"
+  },
+  {
+    "name": "2015 MANEB MSCE English Paper III.pdf",
+    "path": "Exams/English/2015 MANEB MSCE English Paper III.pdf",
+    "size": 1821855,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f033fd1ab0"
+  },
+  {
+    "name": "2016 MANEB MSCE English Paper I.pdf",
+    "path": "Exams/English/2016 MANEB MSCE English Paper I.pdf",
+    "size": 1572127,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "fce231a023"
+  },
+  {
+    "name": "2016 MANEB MSCE English Paper III.pdf",
+    "path": "Exams/English/2016 MANEB MSCE English Paper III.pdf",
+    "size": 1743714,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f6a33ef3cd"
+  },
+  {
     "name": "2017 English Paper I Mock Exam.pdf",
     "path": "Exams/English/2017 English Paper I Mock Exam.pdf",
     "size": 538682,
     "repo": "e-library-media-2",
     "bucket": 2,
     "id": "f45dfb8d88"
+  },
+  {
+    "name": "2018 MANEB MSCE English Paper I.pdf",
+    "path": "Exams/English/2018 MANEB MSCE English Paper I.pdf",
+    "size": 1758354,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "feeb3ed27f"
+  },
+  {
+    "name": "2019 MANEB MSCE English Paper I.pdf",
+    "path": "Exams/English/2019 MANEB MSCE English Paper I.pdf",
+    "size": 1280239,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "fe73b3b5ea"
   },
   {
     "name": "2019 MANEB MSCE English Paper III.pdf",
@@ -14745,6 +14907,24 @@
     "id": "f82215a2e7"
   },
   {
+    "name": "2021 MANEB MSCE English Paper I.pdf",
+    "path": "Exams/English/2021 MANEB MSCE English Paper I.pdf",
+    "size": 1143106,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f57a96fcf7"
+  },
+  {
+    "name": "2021 MANEB MSCE English Paper III.pdf",
+    "path": "Exams/English/2021 MANEB MSCE English Paper III.pdf",
+    "size": 2143072,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "fa851c71ef"
+  },
+  {
     "name": "2022 CEED MSCE English Paper III Mock Exam.pdf",
     "path": "Exams/English/2022 CEED MSCE English Paper III Mock Exam.pdf",
     "size": 79419,
@@ -14783,6 +14963,15 @@
     "repo": "e-library-media-2",
     "bucket": 2,
     "id": "ff805a98ab"
+  },
+  {
+    "name": "2022 MANEB MSCE English Paper II.pdf",
+    "path": "Exams/English/2022 MANEB MSCE English Paper II.pdf",
+    "size": 1214824,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f40659727b"
   },
   {
     "name": "2022 Maranatha JCE English Paper 1 Mock I Exam.pdf",
@@ -14849,6 +15038,24 @@
     "id": "f18616333e"
   },
   {
+    "name": "2023 MANEB MSCE English Paper II.pdf",
+    "path": "Exams/English/2023 MANEB MSCE English Paper II.pdf",
+    "size": 1252163,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f9f9f076d6"
+  },
+  {
+    "name": "2023 MANEB MSCE English Paper III.pdf",
+    "path": "Exams/English/2023 MANEB MSCE English Paper III.pdf",
+    "size": 955869,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "ff54b2e2a5"
+  },
+  {
     "name": "2023 MSCE English Paper I.pdf",
     "path": "Exams/English/2023 MSCE English Paper I.pdf",
     "size": 3953975,
@@ -14879,6 +15086,33 @@
     "repo": "e-library-media-2",
     "bucket": 2,
     "id": "f7ef96f5b9"
+  },
+  {
+    "name": "2024 MANEB MSCE English Paper I.pdf",
+    "path": "Exams/English/2024 MANEB MSCE English Paper I.pdf",
+    "size": 1824258,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "fcc42ac7ba"
+  },
+  {
+    "name": "2024 MANEB MSCE English Paper II.pdf",
+    "path": "Exams/English/2024 MANEB MSCE English Paper II.pdf",
+    "size": 2651502,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "fac93f2be0"
+  },
+  {
+    "name": "2024 MANEB MSCE English Paper III (Alt).pdf",
+    "path": "Exams/English/2024 MANEB MSCE English Paper III (Alt).pdf",
+    "size": 2455640,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f110a71bf2"
   },
   {
     "name": "2024 MANEB MSCE English Paper III.pdf",
@@ -14959,6 +15193,15 @@
     "repo": "e-library-media-2",
     "bucket": 2,
     "id": "fddfe839b5"
+  },
+  {
+    "name": "2025 MANEB MSCE English Paper II.pdf",
+    "path": "Exams/English/2025 MANEB MSCE English Paper II.pdf",
+    "size": 964617,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "ff29657695"
   },
   {
     "name": "2025 Maranatha Mock 2 MSCE English Paper II.pdf",
@@ -16638,6 +16881,24 @@
     "bucket": 2,
     "id": "fc9871b60b",
     "level": "msce"
+  },
+  {
+    "name": "MSCE French Paper I Mock Examinations Compilation.pdf",
+    "path": "Exams/French/MSCE French Paper I Mock Examinations Compilation.pdf",
+    "size": 2269349,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f9b64de953"
+  },
+  {
+    "name": "MSCE French Paper III Mock Examinations Compilation.pdf",
+    "path": "Exams/French/MSCE French Paper III Mock Examinations Compilation.pdf",
+    "size": 1870618,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "fc4d9d1c80"
   },
   {
     "name": "MSCE French Papers I, II and III Mock Examinations Compilation.pdf",
@@ -19825,6 +20086,15 @@
     "id": "f2d4cb3463"
   },
   {
+    "name": "2020 MANEB MSCE Mathematics Paper 1 (Alt).pdf",
+    "path": "Exams/Mathematics/2020 MANEB MSCE Mathematics Paper 1 (Alt).pdf",
+    "size": 897934,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f3e79951ec"
+  },
+  {
     "name": "2020 MANEB MSCE Mathematics Paper 1.pdf",
     "path": "Exams/Mathematics/2020 MANEB MSCE Mathematics Paper 1.pdf",
     "size": 733697,
@@ -19834,6 +20104,15 @@
     "level": "msce",
     "category": "Exams",
     "subject": "Mathematics"
+  },
+  {
+    "name": "2020 MANEB MSCE Mathematics Paper II.pdf",
+    "path": "Exams/Mathematics/2020 MANEB MSCE Mathematics Paper II.pdf",
+    "size": 5320776,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "fd1fb2c5ea"
   },
   {
     "name": "2020 MSCE Mathematics Predicted Questions.pdf",
@@ -19875,6 +20154,15 @@
     "level": "msce",
     "category": "Exams",
     "subject": "Mathematics"
+  },
+  {
+    "name": "2020-2026 MANEB MSCE Mathematics Paper I Past Papers Compilation.pdf",
+    "path": "Exams/Mathematics/2020-2026 MANEB MSCE Mathematics Paper I Past Papers Compilation.pdf",
+    "size": 23178510,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f2222b92fc"
   },
   {
     "name": "2021 CCAP Synod of Livingstonia MSCE Mathematics Paper 1 Mock.pdf",
@@ -20031,6 +20319,24 @@
     "subject": "Mathematics"
   },
   {
+    "name": "2022 MANEB MSCE Mathematics Paper I.pdf",
+    "path": "Exams/Mathematics/2022 MANEB MSCE Mathematics Paper I.pdf",
+    "size": 8434696,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f540ed9935"
+  },
+  {
+    "name": "2022 MANEB MSCE Mathematics Paper II (Alt).pdf",
+    "path": "Exams/Mathematics/2022 MANEB MSCE Mathematics Paper II (Alt).pdf",
+    "size": 2832556,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "fab7e1bc71"
+  },
+  {
     "name": "2022 MANEB MSCE Mathematics Paper II.pdf",
     "path": "Exams/Mathematics/2022 MANEB MSCE Mathematics Paper II.pdf",
     "size": 5248183,
@@ -20185,6 +20491,15 @@
     "repo": "e-library-media",
     "bucket": 2,
     "id": "f3a71d4c5a"
+  },
+  {
+    "name": "2023 MANEB MSCE Mathematics Paper I.pdf",
+    "path": "Exams/Mathematics/2023 MANEB MSCE Mathematics Paper I.pdf",
+    "size": 2237558,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "fe0d508351"
   },
   {
     "name": "2023 MANEB MSCE Mathematics Paper II.pdf",
@@ -21667,6 +21982,24 @@
     "level": "msce"
   },
   {
+    "name": "2005 MANEB MSCE Physical Science Paper I.pdf",
+    "path": "Exams/Physical Science/2005 MANEB MSCE Physical Science Paper I.pdf",
+    "size": 916320,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f43f1b243c"
+  },
+  {
+    "name": "2006 MANEB MSCE Physical Science Paper II.pdf",
+    "path": "Exams/Physical Science/2006 MANEB MSCE Physical Science Paper II.pdf",
+    "size": 4310128,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "fa837b1076"
+  },
+  {
     "name": "2008 MANEB MSCE Physical Science Paper II.pdf",
     "path": "Exams/Physical Science/2008 MANEB MSCE Physical Science Paper II.pdf",
     "size": 222623,
@@ -21674,6 +22007,69 @@
     "bucket": 2,
     "id": "ffed83f968",
     "level": "msce"
+  },
+  {
+    "name": "2010 MANEB MSCE Physical Science Paper I.pdf",
+    "path": "Exams/Physical Science/2010 MANEB MSCE Physical Science Paper I.pdf",
+    "size": 2272378,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f6eeca5a90"
+  },
+  {
+    "name": "2012 MANEB MSCE Physical Science Paper I.pdf",
+    "path": "Exams/Physical Science/2012 MANEB MSCE Physical Science Paper I.pdf",
+    "size": 1242026,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f3489c21e3"
+  },
+  {
+    "name": "2012 MANEB MSCE Physical Science Paper II.pdf",
+    "path": "Exams/Physical Science/2012 MANEB MSCE Physical Science Paper II.pdf",
+    "size": 1659336,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f3d0736ee8"
+  },
+  {
+    "name": "2013 MANEB MSCE Physical Science Paper I.pdf",
+    "path": "Exams/Physical Science/2013 MANEB MSCE Physical Science Paper I.pdf",
+    "size": 2063393,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f84b5a2126"
+  },
+  {
+    "name": "2013 MANEB MSCE Physical Science Paper II.pdf",
+    "path": "Exams/Physical Science/2013 MANEB MSCE Physical Science Paper II.pdf",
+    "size": 3769321,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f9d27f8886"
+  },
+  {
+    "name": "2014 MANEB MSCE Physical Science Paper I.pdf",
+    "path": "Exams/Physical Science/2014 MANEB MSCE Physical Science Paper I.pdf",
+    "size": 1028891,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f24929f4b2"
+  },
+  {
+    "name": "2014 MANEB MSCE Physical Science Paper II.pdf",
+    "path": "Exams/Physical Science/2014 MANEB MSCE Physical Science Paper II.pdf",
+    "size": 1459453,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f1f73bb2a4"
   },
   {
     "name": "2015 MANEB MSCE Physical Science Paper I.doc",
@@ -21685,6 +22081,24 @@
     "level": "msce"
   },
   {
+    "name": "2015 MANEB MSCE Physical Science Paper I.pdf",
+    "path": "Exams/Physical Science/2015 MANEB MSCE Physical Science Paper I.pdf",
+    "size": 1506796,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f79dbcbb0c"
+  },
+  {
+    "name": "2015 MANEB MSCE Physical Science Paper II.pdf",
+    "path": "Exams/Physical Science/2015 MANEB MSCE Physical Science Paper II.pdf",
+    "size": 1168862,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f92f051bd8"
+  },
+  {
     "name": "2017 MANEB MSCE Physical Science Paper I.docx",
     "path": "Exams/Physical Science/2017 MANEB MSCE Physical Science Paper I.docx",
     "size": 44920,
@@ -21692,6 +22106,33 @@
     "bucket": 2,
     "id": "f935c7a0e9",
     "level": "msce"
+  },
+  {
+    "name": "2017 MANEB MSCE Physical Science Paper I.pdf",
+    "path": "Exams/Physical Science/2017 MANEB MSCE Physical Science Paper I.pdf",
+    "size": 1967813,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "fd72410a33"
+  },
+  {
+    "name": "2018 MANEB MSCE Physical Science Paper I.pdf",
+    "path": "Exams/Physical Science/2018 MANEB MSCE Physical Science Paper I.pdf",
+    "size": 1029350,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f4c244d0b8"
+  },
+  {
+    "name": "2018 MANEB MSCE Physical Science Paper II (Alt).pdf",
+    "path": "Exams/Physical Science/2018 MANEB MSCE Physical Science Paper II (Alt).pdf",
+    "size": 1656612,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f73be114d5"
   },
   {
     "name": "2018 MANEB MSCE Physical Science Paper II.pdf",
@@ -21775,6 +22216,15 @@
     "level": "msce"
   },
   {
+    "name": "2019 MANEB MSCE Physics Paper II.pdf",
+    "path": "Exams/Physics/2019 MANEB MSCE Physics Paper II.pdf",
+    "size": 5565788,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "fcbd76179e"
+  },
+  {
     "name": "2019 Zomba Catholic MSCE Physics Paper II Mock Exam (Practical).pdf",
     "path": "Exams/Physics/2019 Zomba Catholic MSCE Physics Paper II Mock Exam (Practical).pdf",
     "size": 639188,
@@ -21800,6 +22250,15 @@
     "bucket": 2,
     "id": "f1f0b48cb3",
     "level": "msce"
+  },
+  {
+    "name": "2020 MANEB MSCE Physics Paper II.pdf",
+    "path": "Exams/Physics/2020 MANEB MSCE Physics Paper II.pdf",
+    "size": 1845716,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f7cde31e47"
   },
   {
     "name": "2020 Molgic Private School MSCE Physics Paper II Mock Exam (Practical).pdf",
@@ -21863,6 +22322,15 @@
     "bucket": 2,
     "id": "f3c1faa309",
     "level": "msce"
+  },
+  {
+    "name": "2021 MANEB MSCE Physics Paper I.pdf",
+    "path": "Exams/Physics/2021 MANEB MSCE Physics Paper I.pdf",
+    "size": 8887911,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f9f2bd4947"
   },
   {
     "name": "2021 MANEB MSCE Physics Paper II.pdf",
@@ -21962,6 +22430,24 @@
     "bucket": 2,
     "id": "fedcfc2a0a",
     "level": "jce"
+  },
+  {
+    "name": "2022 MANEB MSCE Physics Paper I.pdf",
+    "path": "Exams/Physics/2022 MANEB MSCE Physics Paper I.pdf",
+    "size": 4617802,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "fcbe97e835"
+  },
+  {
+    "name": "2022 MANEB MSCE Physics Paper II.pdf",
+    "path": "Exams/Physics/2022 MANEB MSCE Physics Paper II.pdf",
+    "size": 983538,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "fa028bf65c"
   },
   {
     "name": "2022 Marist MSCE Physics Paper II Mock Exam.pdf",
@@ -22081,6 +22567,15 @@
     "level": "msce"
   },
   {
+    "name": "2023 MANEB MSCE Physics Paper II.pdf",
+    "path": "Exams/Physics/2023 MANEB MSCE Physics Paper II.pdf",
+    "size": 1471291,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "fe0657099a"
+  },
+  {
     "name": "2023 MSCE Physics Paper II Mock Exam (Set 2).pdf",
     "path": "Exams/Physics/2023 MSCE Physics Paper II Mock Exam (Set 2).pdf",
     "size": 715776,
@@ -22171,6 +22666,24 @@
     "level": "jce"
   },
   {
+    "name": "2024 MANEB MSCE Physics Paper I.pdf",
+    "path": "Exams/Physics/2024 MANEB MSCE Physics Paper I.pdf",
+    "size": 1314560,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f52f6ac185"
+  },
+  {
+    "name": "2024 MANEB MSCE Physics Paper II.pdf",
+    "path": "Exams/Physics/2024 MANEB MSCE Physics Paper II.pdf",
+    "size": 2711526,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f6e9755797"
+  },
+  {
     "name": "2024 MSCE Physics Paper I Mock Exam.pdf",
     "path": "Exams/Physics/2024 MSCE Physics Paper I Mock Exam.pdf",
     "size": 990194,
@@ -22232,6 +22745,15 @@
     "bucket": 2,
     "id": "f77001c363",
     "level": "msce"
+  },
+  {
+    "name": "2025 MANEB MSCE Physics Paper II.pdf",
+    "path": "Exams/Physics/2025 MANEB MSCE Physics Paper II.pdf",
+    "size": 1654612,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f24f048c6f"
   },
   {
     "name": "2025 Maranatha Academy Form 4 Physics Paper I Mock Exam (Set 2).pdf",
@@ -24610,6 +25132,24 @@
     "repo": "e-library-media",
     "bucket": 2,
     "id": "f850c13f6e"
+  },
+  {
+    "name": "2000-2015 MSCE Physical Science Paper II Practicals Questions and Model Answers.pdf",
+    "path": "Q&A/Physical Science/2000-2015 MSCE Physical Science Paper II Practicals Questions and Model Answers.pdf",
+    "size": 3055436,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f770f9bc64"
+  },
+  {
+    "name": "2005-2011 MSCE Physical Science Questions and Model Answers.pdf",
+    "path": "Q&A/Physical Science/2005-2011 MSCE Physical Science Questions and Model Answers.pdf",
+    "size": 1977344,
+    "repo": "e-library-media-2",
+    "bucket": 2,
+    "level": "msce",
+    "id": "f4b61810d4"
   },
   {
     "name": "MSCE Physical Science Past Papers Questions Analysis and Solutions (2003-2013).pdf",

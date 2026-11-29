@@ -1,17 +1,17 @@
 // Wylibrary Service Worker - v10.0
 // Network-First with Cache Fallback for seamless online updates & full offline resilience
 
-const CACHE_NAME = 'wylibrary-v80-20261128-batch3-final';
+const CACHE_NAME = 'wylibrary-v81-20261129-pastpapers';
 
 // Update notification metadata (hybrid system):
 // Set type to 'auto' to let the app automatically detect materials vs features,
 // or explicitly set 'materials', 'features', or 'all'.
 // Optional custom title/message can announce specific drops (e.g. 2026 exam papers).
 const UPDATE_META = {
-  version: 'v14.0',
+  version: 'v14.1',
   type: 'materials',
-  title: '📚 Exams Library Audit',
-  message: 'Entire library audit complete! All exam papers and marking keys across all subjects are standardized, cleaned, and categorized.'
+  title: '📚 New Exam Past Papers Added',
+  message: 'Added 60 new MSCE past papers and compilations across Physical Science, English, Mathematics, Physics, Chemistry, Computer Studies, and French.'
 };
 
 // Books the reader chose to keep. Managed by offline-store.js and NEVER deleted

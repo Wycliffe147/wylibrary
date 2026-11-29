@@ -736,7 +736,27 @@ The "After" number represents the clean, frozen count at the moment the folder a
 
 ## ✅ LIBRARY AUDIT COMPLETE (Nov 28, 2026)
 
-All 23 Exams folders + all 17 Books folders audited. Final catalog: **2,914 entries** across 2 Cloudflare R2 buckets. Zero raw upload suffixes, zero casing inconsistencies, 100% level classification across the entire library.
+All 23 Exams folders + all 17 Books folders audited. Baseline catalog: **2,914 entries** across 2 Cloudflare R2 buckets. Zero raw upload suffixes, zero casing inconsistencies, 100% level classification across the entire library.
+
+---
+
+## 📥 New Additions Log (Post-Audit)
+
+### 46. WhatsApp Download Batch Ingestion (Nov 29, 2026)
+- **Scope:** 85 PDF documents received via WhatsApp. Scanned and deduplicated: 25 documents were confirmed exact byte-for-byte duplicates already present in the library (skipped to prevent bloat). 60 brand-new past examination papers and compilations were standardized and uploaded to Cloudflare R2 Bucket 2.
+- **Breakdown of 60 Ingested Files (100% MSCE):**
+  - **Exams/Physical Science (14 files):** MANEB MSCE past papers covering 2005 (Paper I), 2006 (Paper II), 2010 (Paper I), 2012 (Papers I & II), 2013 (Papers I & II), 2014 (Papers I & II), 2015 (Papers I & II), 2017 (Paper I), and 2018 (Papers I & II).
+  - **Q&A/Physical Science (2 files):** `2005-2011 MSCE Physical Science Questions and Model Answers.pdf` and `2000-2015 MSCE Physical Science Paper II Practicals Questions and Model Answers.pdf`.
+  - **Exams/English (18 files):** MANEB MSCE past papers covering 2010 (Paper I), 2011 (Paper I), 2012 (Papers I & III), 2013 (Paper I), 2014 (Paper III), 2015 (Papers I & III), 2016 (Papers I & III), 2018 (Paper I), 2019 (Paper I), 2021 (Papers I & III), 2022 (Paper II), 2023 (Papers II & III), 2024 (Papers I, II, & III), 2025 (Paper II), plus `2010-2026 MANEB MSCE English Paper II Past Papers Compilation.pdf`.
+  - **Exams/Physics (9 files):** MANEB MSCE past papers covering 2019 (Paper II), 2020 (Paper II), 2021 (Paper I), 2022 (Papers I & II), 2023 (Paper II), 2024 (Papers I & II), and 2025 (Paper II).
+  - **Exams/Mathematics (6 files):** MANEB MSCE past papers covering 2020 (Papers I & II), 2022 (Papers I & II), 2023 (Paper I), plus `2020-2026 MANEB MSCE Mathematics Paper I Past Papers Compilation.pdf`.
+  - **Exams/Chemistry (3 files):** MANEB MSCE past papers covering 2019 (Paper I), 2020 (Paper I), plus `2019-2026 MANEB MSCE Chemistry Paper II Past Papers Compilation.pdf`.
+  - **Exams/Computer Studies (2 files):** `2006-2026 MSCE Computer Studies Paper I Past Papers Compilation.pdf` and `2006-2026 MSCE Computer Studies Paper II Past Papers Compilation.pdf`.
+  - **Exams/French (2 files):** `MSCE French Paper I Mock Examinations Compilation.pdf` and `MSCE French Paper III Mock Examinations Compilation.pdf`.
+- **Catalog delta:** 2,914 -> 2,974 entries (+60 net new papers). Dual catalogs synchronized byte-for-byte (`files-index.json` and `public/files-index.json`).
+- **Stable IDs:** 2,914 kept, 0 moved, 0 renamed, 60 new, 0 removed recorded in `public/id-map.json`.
+- **Level Tagging Coverage:** 100% Explicit (0 JCE, 60 MSCE, 0 Both).
+
 
 
 

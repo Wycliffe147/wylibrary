@@ -6284,6 +6284,11 @@
   "name": "2019 Magodi Secondary School Chemistry Mock.pdf",
   "size": 517187
  },
+ "f6b8e6c963": {
+  "path": "Exams/Chemistry/2019 MANEB MSCE Chemistry Paper I.pdf",
+  "name": "2019 MANEB MSCE Chemistry Paper I.pdf",
+  "size": 2883169
+ },
  "f9d7ae3161": {
   "path": "Exams/Chemistry/2019 MSCE Chemistry Paper I Mock Exam.pdf",
   "name": "2019 MSCE Chemistry Paper I Mock Exam.pdf",
@@ -6309,6 +6314,11 @@
   "name": "2019 MSCE Chemistry Paper II Mock.pdf",
   "size": 181272
  },
+ "f8fabbe247": {
+  "path": "Exams/Chemistry/2019-2026 MANEB MSCE Chemistry Paper II Past Papers Compilation.pdf",
+  "name": "2019-2026 MANEB MSCE Chemistry Paper II Past Papers Compilation.pdf",
+  "size": 7820281
+ },
  "f25ca218ad": {
   "path": "Exams/Chemistry/2019_Chemistry_mock_paper_2_(practical).pdf",
   "name": "2019_Chemistry_mock_paper_2_(practical).pdf",
@@ -6323,6 +6333,11 @@
   "path": "Exams/Chemistry/2019_CHEMISTRY_PAPER_II.pdf",
   "name": "2019_CHEMISTRY_PAPER_II.pdf",
   "size": 2258233
+ },
+ "f60648b727": {
+  "path": "Exams/Chemistry/2020 MANEB MSCE Chemistry Paper I.pdf",
+  "name": "2020 MANEB MSCE Chemistry Paper I.pdf",
+  "size": 2235927
  },
  "fe5568a800": {
   "path": "Exams/Chemistry/2020 Mbomba Secondary School Chemistry Mock Exam.pdf",
@@ -8239,6 +8254,16 @@
   "name": "2006 MANEB MSCE Computer Studies Paper I.pdf",
   "size": 4208422
  },
+ "f08ebe5087": {
+  "path": "Exams/Computer Studies/2006-2026 MSCE Computer Studies Paper I Past Papers Compilation.pdf",
+  "name": "2006-2026 MSCE Computer Studies Paper I Past Papers Compilation.pdf",
+  "size": 16214400
+ },
+ "fb748876ba": {
+  "path": "Exams/Computer Studies/2006-2026 MSCE Computer Studies Paper II Past Papers Compilation.pdf",
+  "name": "2006-2026 MSCE Computer Studies Paper II Past Papers Compilation.pdf",
+  "size": 9201551
+ },
  "f78d021b3b": {
   "path": "Exams/Computer Studies/2007 MANEB MSCE Computer Studies Paper I.pdf",
   "name": "2007 MANEB MSCE Computer Studies Paper I.pdf",
@@ -8464,15 +8489,80 @@
   "name": "2022 MANEB MSCE Science Practicals Advance Materials List.pdf",
   "size": 124195
  },
+ "f5fb4b7b0d": {
+  "path": "Exams/English/2010 MANEB MSCE English Paper I.pdf",
+  "name": "2010 MANEB MSCE English Paper I.pdf",
+  "size": 1719061
+ },
+ "f88d793736": {
+  "path": "Exams/English/2010-2026 MANEB MSCE English Paper II Past Papers Compilation.pdf",
+  "name": "2010-2026 MANEB MSCE English Paper II Past Papers Compilation.pdf",
+  "size": 8154700
+ },
+ "f784f92766": {
+  "path": "Exams/English/2011 MANEB MSCE English Paper I.pdf",
+  "name": "2011 MANEB MSCE English Paper I.pdf",
+  "size": 2733153
+ },
+ "fbe0b13d03": {
+  "path": "Exams/English/2012 MANEB MSCE English Paper I.pdf",
+  "name": "2012 MANEB MSCE English Paper I.pdf",
+  "size": 2090480
+ },
+ "ff3f4c48b1": {
+  "path": "Exams/English/2012 MANEB MSCE English Paper III.pdf",
+  "name": "2012 MANEB MSCE English Paper III.pdf",
+  "size": 2055861
+ },
  "f6ae77a1e2": {
   "path": "Exams/English/2013 MANEB JCE English Paper I.pdf",
   "name": "2013 MANEB JCE English Paper I.pdf",
   "size": 2197508
  },
+ "f622403c50": {
+  "path": "Exams/English/2013 MANEB MSCE English Paper I.pdf",
+  "name": "2013 MANEB MSCE English Paper I.pdf",
+  "size": 2082679
+ },
+ "f0d95d2f14": {
+  "path": "Exams/English/2014 MANEB MSCE English Paper III.pdf",
+  "name": "2014 MANEB MSCE English Paper III.pdf",
+  "size": 1692479
+ },
+ "f83f9a5aec": {
+  "path": "Exams/English/2015 MANEB MSCE English Paper I.pdf",
+  "name": "2015 MANEB MSCE English Paper I.pdf",
+  "size": 1694978
+ },
+ "f033fd1ab0": {
+  "path": "Exams/English/2015 MANEB MSCE English Paper III.pdf",
+  "name": "2015 MANEB MSCE English Paper III.pdf",
+  "size": 1821855
+ },
+ "fce231a023": {
+  "path": "Exams/English/2016 MANEB MSCE English Paper I.pdf",
+  "name": "2016 MANEB MSCE English Paper I.pdf",
+  "size": 1572127
+ },
+ "f6a33ef3cd": {
+  "path": "Exams/English/2016 MANEB MSCE English Paper III.pdf",
+  "name": "2016 MANEB MSCE English Paper III.pdf",
+  "size": 1743714
+ },
  "f45dfb8d88": {
   "path": "Exams/English/2017 English Paper I Mock Exam.pdf",
   "name": "2017 English Paper I Mock Exam.pdf",
   "size": 538682
+ },
+ "feeb3ed27f": {
+  "path": "Exams/English/2018 MANEB MSCE English Paper I.pdf",
+  "name": "2018 MANEB MSCE English Paper I.pdf",
+  "size": 1758354
+ },
+ "fe73b3b5ea": {
+  "path": "Exams/English/2019 MANEB MSCE English Paper I.pdf",
+  "name": "2019 MANEB MSCE English Paper I.pdf",
+  "size": 1280239
  },
  "f63761dc00": {
   "path": "Exams/English/2019 MANEB MSCE English Paper III.pdf",
@@ -8534,6 +8624,16 @@
   "name": "2021 HAC MSCE English Paper 3 Mock Exam.pdf",
   "size": 216733
  },
+ "f57a96fcf7": {
+  "path": "Exams/English/2021 MANEB MSCE English Paper I.pdf",
+  "name": "2021 MANEB MSCE English Paper I.pdf",
+  "size": 1143106
+ },
+ "fa851c71ef": {
+  "path": "Exams/English/2021 MANEB MSCE English Paper III.pdf",
+  "name": "2021 MANEB MSCE English Paper III.pdf",
+  "size": 2143072
+ },
  "ff784cd399": {
   "path": "Exams/English/2022 CEED MSCE English Paper III Mock Exam.pdf",
   "name": "2022 CEED MSCE English Paper III Mock Exam.pdf",
@@ -8558,6 +8658,11 @@
   "path": "Exams/English/2022 Kasungu District MSCE English Mock Exam.pdf",
   "name": "2022 Kasungu District MSCE English Mock Exam.pdf",
   "size": 745992
+ },
+ "f40659727b": {
+  "path": "Exams/English/2022 MANEB MSCE English Paper II.pdf",
+  "name": "2022 MANEB MSCE English Paper II.pdf",
+  "size": 1214824
  },
  "fb8a2a8cc6": {
   "path": "Exams/English/2022 Maranatha JCE English Paper 1 Mock I Exam.pdf",
@@ -8599,6 +8704,16 @@
   "name": "2023 JCE English Paper 2 Final Exam.pdf",
   "size": 229182
  },
+ "f9f9f076d6": {
+  "path": "Exams/English/2023 MANEB MSCE English Paper II.pdf",
+  "name": "2023 MANEB MSCE English Paper II.pdf",
+  "size": 1252163
+ },
+ "ff54b2e2a5": {
+  "path": "Exams/English/2023 MANEB MSCE English Paper III.pdf",
+  "name": "2023 MANEB MSCE English Paper III.pdf",
+  "size": 955869
+ },
  "f87b6bc8e7": {
   "path": "Exams/English/2023 MSCE English Paper I.pdf",
   "name": "2023 MSCE English Paper I.pdf",
@@ -8618,6 +8733,21 @@
   "path": "Exams/English/2024 MANEB JCE English Paper 1.pdf",
   "name": "2024 MANEB JCE English Paper 1.pdf",
   "size": 3283557
+ },
+ "fcc42ac7ba": {
+  "path": "Exams/English/2024 MANEB MSCE English Paper I.pdf",
+  "name": "2024 MANEB MSCE English Paper I.pdf",
+  "size": 1824258
+ },
+ "fac93f2be0": {
+  "path": "Exams/English/2024 MANEB MSCE English Paper II.pdf",
+  "name": "2024 MANEB MSCE English Paper II.pdf",
+  "size": 2651502
+ },
+ "f110a71bf2": {
+  "path": "Exams/English/2024 MANEB MSCE English Paper III (Alt).pdf",
+  "name": "2024 MANEB MSCE English Paper III (Alt).pdf",
+  "size": 2455640
  },
  "faca229a14": {
   "path": "Exams/English/2024 MANEB MSCE English Paper III.pdf",
@@ -8668,6 +8798,11 @@
   "path": "Exams/English/2025 MANEB JCE English Paper II.pdf",
   "name": "2025 MANEB JCE English Paper II.pdf",
   "size": 2802688
+ },
+ "ff29657695": {
+  "path": "Exams/English/2025 MANEB MSCE English Paper II.pdf",
+  "name": "2025 MANEB MSCE English Paper II.pdf",
+  "size": 964617
  },
  "f950113715": {
   "path": "Exams/English/2025 Maranatha Mock 2 MSCE English Paper II.pdf",
@@ -9693,6 +9828,16 @@
   "path": "Exams/French/Marking Keys/2026 Central East Education Division MSCE French Paper III Provisional Marking Key.pdf",
   "name": "2026 Central East Education Division MSCE French Paper III Provisional Marking Key.pdf",
   "size": 400403
+ },
+ "f9b64de953": {
+  "path": "Exams/French/MSCE French Paper I Mock Examinations Compilation.pdf",
+  "name": "MSCE French Paper I Mock Examinations Compilation.pdf",
+  "size": 2269349
+ },
+ "fc4d9d1c80": {
+  "path": "Exams/French/MSCE French Paper III Mock Examinations Compilation.pdf",
+  "name": "MSCE French Paper III Mock Examinations Compilation.pdf",
+  "size": 1870618
  },
  "f7fb0ffb91": {
   "path": "Exams/French/MSCE French Papers I, II and III Mock Examinations Compilation.pdf",
@@ -11469,10 +11614,20 @@
   "name": "2019_MATHEMATICS_PAPER_I-1.pdf",
   "size": 3813161
  },
+ "f3e79951ec": {
+  "path": "Exams/Mathematics/2020 MANEB MSCE Mathematics Paper 1 (Alt).pdf",
+  "name": "2020 MANEB MSCE Mathematics Paper 1 (Alt).pdf",
+  "size": 897934
+ },
  "fcc2090999": {
   "path": "Exams/Mathematics/2020 MANEB MSCE Mathematics Paper 1.pdf",
   "name": "2020 MANEB MSCE Mathematics Paper 1.pdf",
   "size": 733697
+ },
+ "fd1fb2c5ea": {
+  "path": "Exams/Mathematics/2020 MANEB MSCE Mathematics Paper II.pdf",
+  "name": "2020 MANEB MSCE Mathematics Paper II.pdf",
+  "size": 5320776
  },
  "f5be0f8c18": {
   "path": "Exams/Mathematics/2020 MSCE Mathematics Predicted Questions.pdf",
@@ -11493,6 +11648,11 @@
   "path": "Exams/Mathematics/2020 St Marys Secondary School MSCE Mathematics Paper 1 Mock.pdf",
   "name": "2020 St Marys Secondary School MSCE Mathematics Paper 1 Mock.pdf",
   "size": 1606721
+ },
+ "f2222b92fc": {
+  "path": "Exams/Mathematics/2020-2026 MANEB MSCE Mathematics Paper I Past Papers Compilation.pdf",
+  "name": "2020-2026 MANEB MSCE Mathematics Paper I Past Papers Compilation.pdf",
+  "size": 23178510
  },
  "f9a861e78c": {
   "path": "Exams/Mathematics/2021 CCAP Synod of Livingstonia MSCE Mathematics Paper 1 Mock.pdf",
@@ -11578,6 +11738,16 @@
   "path": "Exams/Mathematics/2022 MANEB MSCE Mathematics Examination Chief Examiners Report.pdf",
   "name": "2022 MANEB MSCE Mathematics Examination Chief Examiners Report.pdf",
   "size": 989023
+ },
+ "f540ed9935": {
+  "path": "Exams/Mathematics/2022 MANEB MSCE Mathematics Paper I.pdf",
+  "name": "2022 MANEB MSCE Mathematics Paper I.pdf",
+  "size": 8434696
+ },
+ "fab7e1bc71": {
+  "path": "Exams/Mathematics/2022 MANEB MSCE Mathematics Paper II (Alt).pdf",
+  "name": "2022 MANEB MSCE Mathematics Paper II (Alt).pdf",
+  "size": 2832556
  },
  "fda1910585": {
   "path": "Exams/Mathematics/2022 MANEB MSCE Mathematics Paper II.pdf",
@@ -11668,6 +11838,11 @@
   "path": "Exams/Mathematics/2023 MANEB JCE Mathematics.pdf",
   "name": "2023 MANEB JCE Mathematics.pdf",
   "size": 2238276
+ },
+ "fe0d508351": {
+  "path": "Exams/Mathematics/2023 MANEB MSCE Mathematics Paper I.pdf",
+  "name": "2023 MANEB MSCE Mathematics Paper I.pdf",
+  "size": 2237558
  },
  "f0364e7bad": {
   "path": "Exams/Mathematics/2023 MANEB MSCE Mathematics Paper II.pdf",
@@ -12579,20 +12754,90 @@
   "name": "2002 MANEB MSCE Physical Science Paper I.pdf",
   "size": 333829
  },
+ "f43f1b243c": {
+  "path": "Exams/Physical Science/2005 MANEB MSCE Physical Science Paper I.pdf",
+  "name": "2005 MANEB MSCE Physical Science Paper I.pdf",
+  "size": 916320
+ },
+ "fa837b1076": {
+  "path": "Exams/Physical Science/2006 MANEB MSCE Physical Science Paper II.pdf",
+  "name": "2006 MANEB MSCE Physical Science Paper II.pdf",
+  "size": 4310128
+ },
  "ffed83f968": {
   "path": "Exams/Physical Science/2008 MANEB MSCE Physical Science Paper II.pdf",
   "name": "2008 MANEB MSCE Physical Science Paper II.pdf",
   "size": 222623
+ },
+ "f6eeca5a90": {
+  "path": "Exams/Physical Science/2010 MANEB MSCE Physical Science Paper I.pdf",
+  "name": "2010 MANEB MSCE Physical Science Paper I.pdf",
+  "size": 2272378
+ },
+ "f3489c21e3": {
+  "path": "Exams/Physical Science/2012 MANEB MSCE Physical Science Paper I.pdf",
+  "name": "2012 MANEB MSCE Physical Science Paper I.pdf",
+  "size": 1242026
+ },
+ "f3d0736ee8": {
+  "path": "Exams/Physical Science/2012 MANEB MSCE Physical Science Paper II.pdf",
+  "name": "2012 MANEB MSCE Physical Science Paper II.pdf",
+  "size": 1659336
+ },
+ "f84b5a2126": {
+  "path": "Exams/Physical Science/2013 MANEB MSCE Physical Science Paper I.pdf",
+  "name": "2013 MANEB MSCE Physical Science Paper I.pdf",
+  "size": 2063393
+ },
+ "f9d27f8886": {
+  "path": "Exams/Physical Science/2013 MANEB MSCE Physical Science Paper II.pdf",
+  "name": "2013 MANEB MSCE Physical Science Paper II.pdf",
+  "size": 3769321
+ },
+ "f24929f4b2": {
+  "path": "Exams/Physical Science/2014 MANEB MSCE Physical Science Paper I.pdf",
+  "name": "2014 MANEB MSCE Physical Science Paper I.pdf",
+  "size": 1028891
+ },
+ "f1f73bb2a4": {
+  "path": "Exams/Physical Science/2014 MANEB MSCE Physical Science Paper II.pdf",
+  "name": "2014 MANEB MSCE Physical Science Paper II.pdf",
+  "size": 1459453
  },
  "fccb83d8bc": {
   "path": "Exams/Physical Science/2015 MANEB MSCE Physical Science Paper I.doc",
   "name": "2015 MANEB MSCE Physical Science Paper I.doc",
   "size": 79360
  },
+ "f79dbcbb0c": {
+  "path": "Exams/Physical Science/2015 MANEB MSCE Physical Science Paper I.pdf",
+  "name": "2015 MANEB MSCE Physical Science Paper I.pdf",
+  "size": 1506796
+ },
+ "f92f051bd8": {
+  "path": "Exams/Physical Science/2015 MANEB MSCE Physical Science Paper II.pdf",
+  "name": "2015 MANEB MSCE Physical Science Paper II.pdf",
+  "size": 1168862
+ },
  "f935c7a0e9": {
   "path": "Exams/Physical Science/2017 MANEB MSCE Physical Science Paper I.docx",
   "name": "2017 MANEB MSCE Physical Science Paper I.docx",
   "size": 44920
+ },
+ "fd72410a33": {
+  "path": "Exams/Physical Science/2017 MANEB MSCE Physical Science Paper I.pdf",
+  "name": "2017 MANEB MSCE Physical Science Paper I.pdf",
+  "size": 1967813
+ },
+ "f4c244d0b8": {
+  "path": "Exams/Physical Science/2018 MANEB MSCE Physical Science Paper I.pdf",
+  "name": "2018 MANEB MSCE Physical Science Paper I.pdf",
+  "size": 1029350
+ },
+ "f73be114d5": {
+  "path": "Exams/Physical Science/2018 MANEB MSCE Physical Science Paper II (Alt).pdf",
+  "name": "2018 MANEB MSCE Physical Science Paper II (Alt).pdf",
+  "size": 1656612
  },
  "f3bf0d8647": {
   "path": "Exams/Physical Science/2018 MANEB MSCE Physical Science Paper II.pdf",
@@ -12639,6 +12884,11 @@
   "name": "2019 MANEB MSCE Physics Paper I.pdf",
   "size": 1788562
  },
+ "fcbd76179e": {
+  "path": "Exams/Physics/2019 MANEB MSCE Physics Paper II.pdf",
+  "name": "2019 MANEB MSCE Physics Paper II.pdf",
+  "size": 5565788
+ },
  "f424aceac6": {
   "path": "Exams/Physics/2019 Zomba Catholic MSCE Physics Paper II Mock Exam (Practical).pdf",
   "name": "2019 Zomba Catholic MSCE Physics Paper II Mock Exam (Practical).pdf",
@@ -12653,6 +12903,11 @@
   "path": "Exams/Physics/2020 MANEB MSCE Physics Paper I.pdf",
   "name": "2020 MANEB MSCE Physics Paper I.pdf",
   "size": 3257017
+ },
+ "f7cde31e47": {
+  "path": "Exams/Physics/2020 MANEB MSCE Physics Paper II.pdf",
+  "name": "2020 MANEB MSCE Physics Paper II.pdf",
+  "size": 1845716
  },
  "f590996a35": {
   "path": "Exams/Physics/2020 Molgic Private School MSCE Physics Paper II Mock Exam (Practical).pdf",
@@ -12688,6 +12943,11 @@
   "path": "Exams/Physics/2021 Loyola Jesuit MSCE Physics Paper I Mock Exam.pdf",
   "name": "2021 Loyola Jesuit MSCE Physics Paper I Mock Exam.pdf",
   "size": 558466
+ },
+ "f9f2bd4947": {
+  "path": "Exams/Physics/2021 MANEB MSCE Physics Paper I.pdf",
+  "name": "2021 MANEB MSCE Physics Paper I.pdf",
+  "size": 8887911
  },
  "f4e91ec145": {
   "path": "Exams/Physics/2021 MANEB MSCE Physics Paper II.pdf",
@@ -12743,6 +13003,16 @@
   "path": "Exams/Physics/2022 JCE Physics Mock Exam.pdf",
   "name": "2022 JCE Physics Mock Exam.pdf",
   "size": 457106
+ },
+ "fcbe97e835": {
+  "path": "Exams/Physics/2022 MANEB MSCE Physics Paper I.pdf",
+  "name": "2022 MANEB MSCE Physics Paper I.pdf",
+  "size": 4617802
+ },
+ "fa028bf65c": {
+  "path": "Exams/Physics/2022 MANEB MSCE Physics Paper II.pdf",
+  "name": "2022 MANEB MSCE Physics Paper II.pdf",
+  "size": 983538
  },
  "f706f71143": {
   "path": "Exams/Physics/2022 Marist MSCE Physics Paper II Mock Exam.pdf",
@@ -12809,6 +13079,11 @@
   "name": "2023 MANEB MSCE Physics Paper I.pdf",
   "size": 644575
  },
+ "fe0657099a": {
+  "path": "Exams/Physics/2023 MANEB MSCE Physics Paper II.pdf",
+  "name": "2023 MANEB MSCE Physics Paper II.pdf",
+  "size": 1471291
+ },
  "f818c03500": {
   "path": "Exams/Physics/2023 MSCE Physics Paper II Mock Exam (Set 2).pdf",
   "name": "2023 MSCE Physics Paper II Mock Exam (Set 2).pdf",
@@ -12859,6 +13134,16 @@
   "name": "2024 MANEB JCE Physics Exam.pdf",
   "size": 3271622
  },
+ "f52f6ac185": {
+  "path": "Exams/Physics/2024 MANEB MSCE Physics Paper I.pdf",
+  "name": "2024 MANEB MSCE Physics Paper I.pdf",
+  "size": 1314560
+ },
+ "f6e9755797": {
+  "path": "Exams/Physics/2024 MANEB MSCE Physics Paper II.pdf",
+  "name": "2024 MANEB MSCE Physics Paper II.pdf",
+  "size": 2711526
+ },
  "f08de3904c": {
   "path": "Exams/Physics/2024 MSCE Physics Paper I Mock Exam.pdf",
   "name": "2024 MSCE Physics Paper I Mock Exam.pdf",
@@ -12893,6 +13178,11 @@
   "path": "Exams/Physics/2025 Form 3 Physics Term 1 Exam.pdf",
   "name": "2025 Form 3 Physics Term 1 Exam.pdf",
   "size": 642621
+ },
+ "f24f048c6f": {
+  "path": "Exams/Physics/2025 MANEB MSCE Physics Paper II.pdf",
+  "name": "2025 MANEB MSCE Physics Paper II.pdf",
+  "size": 1654612
  },
  "f9405462c0": {
   "path": "Exams/Physics/2025 Maranatha Academy Form 4 Physics Paper I Mock Exam (Set 2).pdf",
@@ -14218,6 +14508,16 @@
   "path": "Q&A/Mathematics/Practice.Maths.Questions.&.Model.Answers_1.pdf",
   "name": "Practice.Maths.Questions.&.Model.Answers_1.pdf",
   "size": 8194227
+ },
+ "f770f9bc64": {
+  "path": "Q&A/Physical Science/2000-2015 MSCE Physical Science Paper II Practicals Questions and Model Answers.pdf",
+  "name": "2000-2015 MSCE Physical Science Paper II Practicals Questions and Model Answers.pdf",
+  "size": 3055436
+ },
+ "f4b61810d4": {
+  "path": "Q&A/Physical Science/2005-2011 MSCE Physical Science Questions and Model Answers.pdf",
+  "name": "2005-2011 MSCE Physical Science Questions and Model Answers.pdf",
+  "size": 1977344
  },
  "fbd1eb3197": {
   "path": "Q&A/Physics/MSCE Physical Science Past Papers Questions Analysis and Solutions (2003-2013).pdf",
