@@ -291,6 +291,13 @@
   - If two files are genuinely different editions/versions, explicitly label the edition/version in the filename.
 - **Priority:** Medium / Ongoing during Q&A, Zips, Books cleanups, and `npm run ingest`.
 
+### 30. Background Save-Offline & Explicit Cancel (REMINDER)
+- **Problem:** Currently, saving a file for offline cancels if the user navigates to a different page, and there is no official/explicit way for a user to cancel an in-progress save.
+- **Goal:**
+  - Keep offline saves running in the background across page/route navigation within the app.
+  - Add an explicit cancel button/action for any active offline download/save.
+- **Priority:** Medium / Future `offline-store.js` & UI pass.
+
 ---
 
 ## 🧪 Development Workflow Reminder
