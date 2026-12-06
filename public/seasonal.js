@@ -60,12 +60,20 @@
     el.setAttribute('role', 'status');
     el.setAttribute('aria-live', 'polite');
     el.textContent = text;
-    document.body.appendChild(el);
-    requestAnimationFrame(function () { el.classList.add('show'); });
-    setTimeout(function () {
+    var hdr = document.querySelector('.header');
+    if (hdr) {
+      var top = Math.max(16, Math.round(hdr.getBoundingClientRect().bottom + 10));
+      el.style.top = top + 'px';
+    }
+    function dismiss() {
+      if (!el.parentNode) return;
       el.classList.remove('show');
       setTimeout(function () { el.remove(); }, reduced() ? 0 : 250);
-    }, 4200);
+    }
+    el.addEventListener('click', dismiss);
+    document.body.appendChild(el);
+    requestAnimationFrame(function () { el.classList.add('show'); });
+    setTimeout(dismiss, 5500);
   }
   function reduced() {
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -188,19 +196,20 @@
       wrap.classList.add('xmas-shake');
 
       memTaps = (readInt(TAP_KEY, memTaps) || 0) + 1;
+      var idx = readInt(MSG_KEY, memMsg) % SURPRISE_MSGS.length;
+      var msg = SURPRISE_MSGS[idx];
+
       if (memTaps >= 3) {
         memTaps = 0;
         writeInt(TAP_KEY, 0);
-        var idx = readInt(MSG_KEY, memMsg) % SURPRISE_MSGS.length;
-        var msg = SURPRISE_MSGS[idx];
         memMsg = (idx + 1) % SURPRISE_MSGS.length;
         writeInt(MSG_KEY, memMsg);
         makeSnow(48, { once: true, min: 3, range: 2.5 });
-        titleFlip(msg.title, 3500);
         toast(msg.text);
         lastBurst = t;
       } else {
         writeInt(TAP_KEY, memTaps);
+        if (memTaps === 2) titleFlip(msg.title, 3500);
         if (t - lastBurst > 500) {
           makeSnow(16, { once: true, min: 3, range: 2.5 });
           lastBurst = t;

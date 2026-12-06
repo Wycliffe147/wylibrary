@@ -257,12 +257,12 @@ html.xmas.dark .header nav a:hover { color: #ef9a9a; background-color: rgba(255,
 html.dark .xmas-card { background: linear-gradient(160deg, #8e1b1b, #5f1212 55%, #12401a); }
 
 /* ---------- Reduced motion ---------- */
-/* ---------- Bottom seasonal toast (keeps header & title flip unobstructed) ---------- */
+/* ---------- Seasonal toast below the header (keeps title flip unobstructed) ---------- */
 .xmas-toast {
     position: fixed;
     left: 50%;
-    bottom: 84px;
-    transform: translate(-50%, 10px);
+    top: 80px;
+    transform: translate(-50%, -8px);
     width: max-content;
     max-width: min(360px, calc(100vw - 28px));
     padding: 11px 18px;
@@ -276,7 +276,7 @@ html.dark .xmas-card { background: linear-gradient(160deg, #8e1b1b, #5f1212 55%,
     box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
     z-index: 10900;
     opacity: 0;
-    pointer-events: none;
+    cursor: pointer;
     transition: opacity 0.25s ease, transform 0.25s ease;
 }
 .xmas-toast.show { opacity: 1; transform: translate(-50%, 0); }
