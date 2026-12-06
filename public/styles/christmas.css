@@ -85,6 +85,23 @@ html.xmas .header .logo-wrap::before {
 
 html.xmas .header nav a:hover { color: #c62828; }
 
+/* Tap the logo: shake like a snow globe */
+html.xmas .header .logo-wrap {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+}
+html.xmas .header .logo-wrap:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 10px; }
+html.xmas .header .logo-wrap.xmas-shake { animation: xmas-shake 0.55s ease-in-out; transform-origin: 50% 70%; }
+@keyframes xmas-shake {
+    0%, 100% { transform: rotate(0); }
+    15% { transform: rotate(-14deg); }
+    35% { transform: rotate(11deg); }
+    55% { transform: rotate(-8deg); }
+    75% { transform: rotate(4deg); }
+}
+
 /* ---------- Splash ---------- */
 html.xmas .sp-spine:nth-child(3n+1) { --c: #c62828 !important; }
 html.xmas .sp-spine:nth-child(3n+2) { --c: #2e7d32 !important; }
@@ -172,4 +189,5 @@ html.dark .xmas-card { background: linear-gradient(160deg, #8e1b1b, #5f1212 55%,
     html.xmas .xmas-lights::before,
     html.xmas .xmas-lights::after { opacity: 1; }
     .xmas-card, .xmas-card-wrap { animation: none; }
+    html.xmas .header .logo-wrap.xmas-shake { animation: none; }
 }

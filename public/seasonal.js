@@ -129,8 +129,53 @@
     makeSnow(30, { once: true, min: 4, range: 3 });
   }
 
+  /* Tap the logo: shake it like a snow globe and send a snow burst. Five quick taps = "Ho ho ho!" */
+  function setupLogoSnow() {
+    var wrap = document.querySelector('.header .logo-wrap');
+    if (!wrap || wrap.getAttribute('data-xmas')) return;
+    wrap.setAttribute('data-xmas', '1');
+    wrap.setAttribute('role', 'button');
+    wrap.setAttribute('tabindex', '0');
+    wrap.setAttribute('aria-label', 'Shake the snow');
+    var taps = 0, tapTimer = null, lastBurst = 0;
+
+    function pop() {
+      var t = Date.now();
+      wrap.classList.remove('xmas-shake');
+      void wrap.offsetWidth;                     // restart the animation
+      wrap.classList.add('xmas-shake');
+
+      taps++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(function () { taps = 0; }, 3000);
+
+      if (taps >= 5) {
+        taps = 0;
+        makeSnow(48, { once: true, min: 3, range: 2.5 });
+        titleFlip('🎅 Ho ho ho!', 3000);
+        toast('🎅 Ho ho ho! Merry Christmas!');
+        lastBurst = t;
+      } else if (t - lastBurst > 500) {
+        makeSnow(16, { once: true, min: 3, range: 2.5 });
+        lastBurst = t;
+      }
+    }
+
+    wrap.addEventListener('animationend', function (e) {
+      if (e.animationName === 'xmas-shake') wrap.classList.remove('xmas-shake');
+    });
+    wrap.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('#offlineBadge')) return;   // leave the offline badge alone
+      pop();
+    });
+    wrap.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pop(); }
+    });
+  }
+
   function startChristmas() {
     addLights();
+    setupLogoSnow();
 
     if (isBigDay) {
       var keepSnow = makeSnow(36, { once: false, min: 9, range: 8 });
