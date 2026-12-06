@@ -1,10 +1,13 @@
-// Wylibrary "What's new in v12.0" guide.
-// Vanilla JS, no dependencies. Shows once after the upgrade, and can be re-opened
-// from the footer or About page (any element with data-wn-open).
+// Wylibrary "What's new" guide.
+// Vanilla JS, no dependencies. Shows once after an upgrade with new slides, and can
+// be re-opened from the footer or About page (any element with data-wn-open).
 (function () {
     'use strict';
 
-    var VERSION = 'v12.0';
+    // Display label stays synced with APP_VERSION in app.js (fallback for standalone use).
+    var VERSION = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : 'v12.1';
+    // Only bump SEEN_KEY when SLIDES actually change. Leaving it unchanged on minor
+    // releases avoids auto-popping up an unchanged guide for returning users.
     var SEEN_KEY = 'wy_seen_v12_0_guide';
 
     // rgb = accent for that card (same palette as the launch bookshelf).
