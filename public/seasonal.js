@@ -130,7 +130,34 @@
     makeSnow(30, { once: true, min: 4, range: 3 });
   }
 
-  /* Tap the logo: shake it like a snow globe and send a snow burst. Five quick taps = "Ho ho ho!" */
+  /* Tap the logo: shake it like a snow globe and send a snow burst.
+     Every 3 taps (persisted across visits, no time limit) triggers a big burst + rotating surprise message. */
+  var TAP_KEY = 'wy_xmas_taps';
+  var MSG_KEY = 'wy_xmas_msg';
+  var SURPRISE_MSGS = [
+    { title: '🎅 Ho ho ho!', text: '🎅 Ho ho ho! Merry Christmas & happy studying!' },
+    { title: '🌟 Unto us a Savior!', text: '🌟 "Today in the town of David a Savior has been born to you." — Luke 2:11' },
+    { title: '❄️ Let it snow!', text: "❄️ Snow day! Keep going — you've got this." },
+    { title: '🕊️ Peace on earth!', text: '🕊️ "Glory to God in the highest, and on earth peace!" — Luke 2:14' },
+    { title: '🎁 Gift of knowledge!', text: '🎁 The best gift you can give yourself is good prep!' },
+    { title: '💪 You can do it!', text: '💪 "I can do all things through Christ who strengthens me." — Philippians 4:13' },
+    { title: '⭐ Shine bright!', text: '⭐ One past paper at a time — future you will thank you.' },
+    { title: '📖 Ask for wisdom', text: '📖 "If any of you lacks wisdom, ask God, who gives generously to all." — James 1:5' },
+    { title: '🔔 Keep ringing!', text: '🔔 Little by little, a little becomes a lot.' },
+    { title: '✨ Plans for hope', text: '✨ "\'For I know the plans I have for you,\' declares the Lord, \'plans to give you hope and a future.\'" — Jer. 29:11' }
+  ];
+
+  function readInt(key, fallback) {
+    try {
+      var v = parseInt(localStorage.getItem(key), 10);
+      return isNaN(v) ? fallback : v;
+    } catch (e) { return fallback; }
+  }
+
+  function writeInt(key, val) {
+    try { localStorage.setItem(key, String(val)); } catch (e) {}
+  }
+
   function setupLogoSnow() {
     var wrap = document.querySelector('.header .logo-wrap');
     if (!wrap || wrap.getAttribute('data-xmas')) return;
@@ -138,7 +165,7 @@
     wrap.setAttribute('role', 'button');
     wrap.setAttribute('tabindex', '0');
     wrap.setAttribute('aria-label', 'Shake the snow');
-    var taps = 0, tapTimer = null, lastBurst = 0;
+    var memTaps = readInt(TAP_KEY, 0), memMsg = readInt(MSG_KEY, 0), lastBurst = 0;
 
     function pop() {
       var t = Date.now();
@@ -146,19 +173,24 @@
       void wrap.offsetWidth;                     // restart the animation
       wrap.classList.add('xmas-shake');
 
-      taps++;
-      clearTimeout(tapTimer);
-      tapTimer = setTimeout(function () { taps = 0; }, 3000);
-
-      if (taps >= 5) {
-        taps = 0;
+      memTaps = (readInt(TAP_KEY, memTaps) || 0) + 1;
+      if (memTaps >= 3) {
+        memTaps = 0;
+        writeInt(TAP_KEY, 0);
+        var idx = readInt(MSG_KEY, memMsg) % SURPRISE_MSGS.length;
+        var msg = SURPRISE_MSGS[idx];
+        memMsg = (idx + 1) % SURPRISE_MSGS.length;
+        writeInt(MSG_KEY, memMsg);
         makeSnow(48, { once: true, min: 3, range: 2.5 });
-        titleFlip('🎅 Ho ho ho!', 3000);
-        toast('🎅 Ho ho ho! Merry Christmas!');
+        titleFlip(msg.title, 3500);
+        toast(msg.text);
         lastBurst = t;
-      } else if (t - lastBurst > 500) {
-        makeSnow(16, { once: true, min: 3, range: 2.5 });
-        lastBurst = t;
+      } else {
+        writeInt(TAP_KEY, memTaps);
+        if (t - lastBurst > 500) {
+          makeSnow(16, { once: true, min: 3, range: 2.5 });
+          lastBurst = t;
+        }
       }
     }
 
@@ -234,7 +266,7 @@
       '<div class="xmas-tour-ring" aria-hidden="true"></div>' +
       '<div class="xmas-tip">' +
         '<h3>🎅 Tap the logo!</h3>' +
-        '<p>Give it a tap and watch the snow fall. Tap it five times for a surprise.</p>' +
+        '<p>Give it a tap and watch the snow fall. Tap it three times for a surprise.</p>' +
         '<div class="xmas-tip-actions">' +
           '<button type="button" class="xmas-tip-btn xmas-tip-skip">Skip</button>' +
           '<button type="button" class="xmas-tip-btn xmas-tip-go">Try it</button>' +
