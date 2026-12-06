@@ -1886,15 +1886,22 @@ function updateLevelButton() {
 // Matches hidden by the level filter always sit in the other level (files tagged "both" show in either view).
 function otherLevelOf(level) { return level === "jce" ? "msce" : "jce"; }
 
-// Switch level from a search hint without losing what was typed in the folder search box.
-function switchLevelKeepingSearch(level, query, kind, category, subFolder) {
-    window.__pendingSearch = { query: query || "", category: category, subFolder: subFolder || "", t: Date.now() };
+// Used by the search-hint buttons. setLevel() itself keeps the typed search, so this only adds analytics.
+function switchLevelKeepingSearch(level, query, kind) {
     trackEvent("level_search_switch", { to: level, kind: kind || "" });
     setLevel(level);
 }
 
 function setLevel(level) {
     if (!LEVEL_INFO[level]) return;
+
+    // Folder pages redraw when the level changes: remember what was typed in the search box
+    // so the folder can put it back (header button, level sheet, pill and search hints all go through here).
+    const typedBox = document.getElementById("searchInput");
+    if ((window.location.hash || "").startsWith("#/folder/") && typedBox && typedBox.value.trim()) {
+        window.__pendingSearch = { query: typedBox.value.trim(), category: currentCategory, subFolder: currentPath || "", t: Date.now() };
+    }
+
     currentLevel = level;
     try { localStorage.setItem(LEVEL_KEY, level); } catch (e) {}
     updateLevelButton();
