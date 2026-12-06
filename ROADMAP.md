@@ -252,12 +252,16 @@
 - **Goal:** Review and update the thumbnail images and/or subtitle captions for the 4 primary cards (`Books`, `Exams`, `Q&A`, `Syllabuses`) so their contents are crystal clear to first-time visitors.
 - **Priority:** Low / Visual & UX clarity pass.
 
-### 21. Footer Expansion & Structured Links
-- **Goal:** Update the footer across all views by adding more comprehensive information and clear navigation links.
-- **Key Elements to Include:**
-  - Quick links (Home, Practice, About, Contact, WhatsApp Student Community).
-  - Resource categories (JCE Resources, MSCE Resources, MANEB Past Papers, Textbooks).
-  - Wylibrary mission summary and direct What's New guide link.
+### 21. Footer Expansion & Community Visibility (REMINDER)
+- **Problem:** Most visitors (~98%) never visit the About page, so they don't know the WhatsApp / student communities exist.
+- **Goal:** Update the footer across all views with clear links to the communities and navigation, plus surface community links where users actually spend time:
+  - **Footer:** Quick links (Home, Practice, About, Contact, WhatsApp Student Community / channels), resource categories (JCE, MSCE, MANEB Past Papers, Textbooks), mission summary, and What's New guide link.
+  - **Other visibility ideas to consider:**
+    - Compact community card/strip on the Home page below the 4 category cards.
+    - Direct `Community` link in the floating bottom-right nav menu.
+    - Missing-resource fallback under `"No files found"` (`"Can't find it? Ask in our WhatsApp community"`).
+    - Gentle nudge on Practice quiz results & in shared file links.
+    - Occasional header title flip (`💬 Join our student community!`).
 - **Priority:** High / Pair with About page update.
 
 ### 22. Level Filter Notification Pill (Offline-Style or Merged Header Banner)
