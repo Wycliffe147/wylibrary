@@ -10,6 +10,7 @@
    Preview any time with a URL param:
      ?season=xmas      theme + welcome every time
      ?season=xmasday   Christmas Day takeover every time
+     ?season=xmastour  the "tap the logo" spotlight tour every time
      ?season=newyear   New Year greeting every time
    Previews never touch the saved flags. */
 (function () {
@@ -18,10 +19,10 @@
   var date = now.getDate();
   var year = now.getFullYear();
   var root = document.documentElement;
-  var m = /[?&]season=(xmasday|xmas|newyear)/.exec(location.search);
+  var m = /[?&]season=(xmasday|xmastour|xmas|newyear)/.exec(location.search);
   var force = m ? m[1] : '';
 
-  var isXmas = force === 'xmas' || force === 'xmasday' || (!force && month === 11);
+  var isXmas = force === 'xmas' || force === 'xmasday' || force === 'xmastour' || (!force && month === 11);
   var isBigDay = force === 'xmasday' || (!force && month === 11 && (date === 24 || date === 25));
   var isNewYear = force === 'newyear' || (!force && month === 0);
 
@@ -173,6 +174,115 @@
     });
   }
 
+  /* ---------- "Tap the logo" spotlight tour ---------- */
+  var TOUR_KEY = 'wy_xmas_tour';
+
+  function tourDue() {
+    if (force === 'xmastour') return true;
+    if (window.__arrivedViaFileDeepLink) return false;       // came for a specific file: don't interrupt
+    try { return localStorage.getItem(TOUR_KEY) !== String(year); } catch (e) { return false; }
+  }
+
+  // Wait until nothing else is on screen (splash, What's New guide, install prompt, Christmas card).
+  function whenClear(fn, started) {
+    started = started || Date.now();
+    var im = document.getElementById('installModal');
+    var busy = document.hidden ||
+      !!document.querySelector('#splash:not(.out), .wn-overlay, .xmas-card-wrap') ||
+      root.classList.contains('wn-lock') ||
+      (im && !im.classList.contains('hidden'));
+    if (busy) {
+      if (Date.now() - started < 90000) setTimeout(function () { whenClear(fn, started); }, 600);
+      return;                                                 // gave up: it will show on the next visit
+    }
+    setTimeout(fn, 700);                                      // short breather after another popup closes
+  }
+
+  function showTour() {
+    var wrap = document.querySelector('.header .logo-wrap');
+    if (!wrap || document.querySelector('.xmas-tour')) return;
+    if (force !== 'xmastour' && window.__arrivedViaFileDeepLink) return;
+    var r0 = wrap.getBoundingClientRect();
+    if (r0.width < 20 || r0.height < 20 || r0.top < 0 || r0.bottom > window.innerHeight) return;   // logo not visible
+    if (force !== 'xmastour' && !flagOnce(TOUR_KEY, String(year))) return;                          // seen before
+
+    var lastFocus = document.activeElement;
+    var el = document.createElement('div');
+    el.className = 'xmas-tour';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
+    el.setAttribute('aria-label', 'Tip: tap the logo for a surprise');
+    el.innerHTML =
+      '<div class="xmas-tour-ring" aria-hidden="true"></div>' +
+      '<div class="xmas-tip">' +
+        '<h3>🎅 Tap the logo!</h3>' +
+        '<p>Give it a tap and watch the snow fall. Tap it five times for a surprise.</p>' +
+        '<div class="xmas-tip-actions">' +
+          '<button type="button" class="xmas-tip-btn xmas-tip-skip">Skip</button>' +
+          '<button type="button" class="xmas-tip-btn xmas-tip-go">Try it</button>' +
+        '</div>' +
+      '</div>';
+    var ring = el.querySelector('.xmas-tour-ring');
+    var tip = el.querySelector('.xmas-tip');
+    var goBtn = el.querySelector('.xmas-tip-go');
+    var skipBtn = el.querySelector('.xmas-tip-skip');
+    var open = true;
+
+    function place() {
+      var r = wrap.getBoundingClientRect();
+      var left = r.left - 12, top = r.top - 20, w = r.width + 20, h = r.height + 28;   // extra room for the hat
+      ring.style.left = left + 'px'; ring.style.top = top + 'px';
+      ring.style.width = w + 'px'; ring.style.height = h + 'px';
+      var vw = window.innerWidth, vh = window.innerHeight;
+      var tw = tip.offsetWidth, th = tip.offsetHeight;
+      var tx = Math.max(12, Math.min(left, vw - tw - 12));
+      var below = top + h + 14 + th <= vh - 8;
+      tip.classList.toggle('above', !below);
+      tip.style.left = tx + 'px';
+      tip.style.top = (below ? top + h + 14 : Math.max(8, top - th - 14)) + 'px';
+      tip.style.setProperty('--ax', Math.max(16, Math.min(left + w / 2 - tx - 7, tw - 30)) + 'px');
+    }
+
+    function close(tapLogo) {
+      if (!open) return;
+      open = false;
+      window.removeEventListener('resize', place);
+      window.removeEventListener('orientationchange', place);
+      document.removeEventListener('keydown', onKey);
+      root.classList.remove('xmas-tour-lock');
+      el.classList.remove('show');
+      setTimeout(function () { el.remove(); }, reduced() ? 0 : 250);
+      try { if (typeof trackEvent === 'function') trackEvent(tapLogo ? 'xmas_tour_tapped' : 'xmas_tour_skipped'); } catch (e) {}
+      if (tapLogo) setTimeout(function () { wrap.click(); }, 60);        // the real logo effect plays right away
+      else if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+    }
+
+    function onKey(e) {
+      if (e.key === 'Escape') { e.preventDefault(); close(false); }
+      else if (e.key === 'Tab') {                                         // keep focus on the two buttons
+        e.preventDefault();
+        (document.activeElement === goBtn ? skipBtn : goBtn).focus();
+      }
+    }
+
+    el.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t.closest('.xmas-tip-skip')) close(false);
+      else if (t.closest('.xmas-tip-go') || t.closest('.xmas-tour-ring')) close(true);
+      else if (t === el) close(false);                                    // tap on the dark area
+    });
+
+    document.body.appendChild(el);
+    root.classList.add('xmas-tour-lock');
+    place();
+    window.addEventListener('resize', place);
+    window.addEventListener('orientationchange', place);
+    document.addEventListener('keydown', onKey);
+    setTimeout(function () { if (open) place(); }, 300);                  // re-measure once images/fonts settle
+    requestAnimationFrame(function () { el.classList.add('show'); try { goBtn.focus({ preventScroll: true }); } catch (e) {} });
+    try { if (typeof trackEvent === 'function') trackEvent('xmas_tour_shown'); } catch (e) {}
+  }
+
   function startChristmas() {
     addLights();
     setupLogoSnow();
@@ -185,16 +295,21 @@
     var welcome = force ? true : flagOnce('wy_xmas_greeted', String(year));
     var dayCard = isBigDay && (force === 'xmasday' ? true : flagOnce('wy_xmasday_seen', year + '-12-' + date));
 
+    var tourPending = tourDue();
     afterSplash(function () {
       if (dayCard) {
         showDayCard();
         titleFlip('🎅 Merry Christmas!', 5000);
       } else if (welcome) {
-        makeSnow(28, { once: true, min: 4, range: 3 });
         titleFlip('🎅 Merry Christmas!', 5000);
-        toast('🎄 Merry Christmas from Wylibrary! Happy studying.');
+        if (!tourPending) {                       // with the tour, the first logo tap gives the snow instead
+          makeSnow(28, { once: true, min: 4, range: 3 });
+          toast('🎄 Merry Christmas from Wylibrary! Happy studying.');
+        }
       }
     });
+
+    if (tourPending) afterSplash(function () { setTimeout(function () { whenClear(showTour); }, 2000); });
 
     // Countdown flips: first after ~40s, then every ~2 minutes, only while the page is visible and idle.
     function countdown() {

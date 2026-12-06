@@ -133,6 +133,81 @@ html.xmas .sp-title::after { content: " 🎄"; }
     to   { transform: translate3d(var(--drift, 0px), 106vh, 0); }
 }
 
+/* ---------- "Tap the logo" spotlight tour ---------- */
+html.xmas-tour-lock, html.xmas-tour-lock body { overflow: hidden; }
+.xmas-tour {
+    position: fixed;
+    inset: 0;
+    z-index: 12100;               /* above the floating nav (11000) and the What's New guide (12000) */
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+.xmas-tour.show { opacity: 1; }
+
+/* the "hole": everything outside this box is dimmed by its huge shadow */
+.xmas-tour-ring {
+    position: fixed;
+    box-sizing: border-box;
+    border-radius: 18px;
+    border: 2px solid #ffd740;
+    box-shadow: 0 0 0 100vmax rgba(8, 12, 24, 0.72);
+    cursor: pointer;
+}
+.xmas-tour-ring::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 22px;
+    border: 3px solid #ffd740;
+    animation: xmas-ring 1.5s ease-out infinite;
+}
+@keyframes xmas-ring {
+    from { transform: scale(0.94); opacity: 0.95; }
+    to   { transform: scale(1.22); opacity: 0; }
+}
+
+.xmas-tip {
+    --tip-bg: #ffffff;
+    position: fixed;
+    box-sizing: border-box;
+    width: min(290px, calc(100vw - 24px));
+    padding: 14px 16px 12px;
+    border-radius: 16px;
+    background: var(--tip-bg);
+    color: #1b2333;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+.xmas-tip::before {                /* little arrow pointing at the logo */
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: var(--ax, 24px);
+    width: 14px; height: 14px;
+    background: var(--tip-bg);
+    transform: rotate(45deg);
+}
+.xmas-tip.above::before { top: auto; bottom: -7px; }
+.xmas-tip h3 { margin: 0 0 4px; font-size: 1.1rem; color: inherit; }
+.xmas-tip p { margin: 0 0 12px; font-size: 0.93rem; line-height: 1.45; color: #566075; }
+.xmas-tip-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.xmas-tip-btn {
+    min-height: 44px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 12px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.xmas-tip-skip { background: #eef2f9; color: #1b2333; }
+.xmas-tip-go   { background: #c62828; color: #fff; }
+.xmas-tip-btn:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+
+html.dark .xmas-tip { --tip-bg: #1e2430; color: #e8eaf0; }
+html.dark .xmas-tip p { color: #9aa3b8; }
+html.dark .xmas-tip-skip { background: #2a3142; color: #e8eaf0; }
+html.dark .xmas-tour-ring { box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.8); }
+
 /* ---------- Dec 24/25 greeting card ---------- */
 .xmas-card-wrap {
     position: fixed;
@@ -190,4 +265,5 @@ html.dark .xmas-card { background: linear-gradient(160deg, #8e1b1b, #5f1212 55%,
     html.xmas .xmas-lights::after { opacity: 1; }
     .xmas-card, .xmas-card-wrap { animation: none; }
     html.xmas .header .logo-wrap.xmas-shake { animation: none; }
+    .xmas-tour, .xmas-tour-ring::after { transition: none; animation: none; }
 }
