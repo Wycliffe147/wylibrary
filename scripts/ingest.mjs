@@ -94,6 +94,50 @@ function sha256File(filePath) {
   return crypto.createHash('sha256').update(data).digest('hex');
 }
 
+/** Check PDF structural integrity before uploading to R2 */
+function checkPdfIntegrity(filePath) {
+  let fd;
+  try {
+    const stat = fs.statSync(filePath);
+    if (stat.size < 8) {
+      return { ok: false, fatal: true, reason: `file too small (${stat.size} bytes)` };
+    }
+    fd = fs.openSync(filePath, 'r');
+    const headLen = Math.min(1024, stat.size);
+    const head = Buffer.alloc(headLen);
+    fs.readSync(fd, head, 0, headLen, 0);
+
+    if (head.every(b => b === 0)) {
+      return { ok: false, fatal: true, reason: 'file starts with all-zero bytes (corrupted)' };
+    }
+    if (!head.toString('latin1').includes('%PDF-')) {
+      return { ok: false, fatal: true, reason: 'missing %PDF- header' };
+    }
+
+    const tailLen = Math.min(1024, stat.size);
+    const tail = Buffer.alloc(tailLen);
+    fs.readSync(fd, tail, 0, tailLen, stat.size - tailLen);
+    const hasEof = tail.toString('latin1').includes('%%EOF');
+
+    const q = spawnSync('qpdf', ['--check', filePath], { encoding: 'utf-8', timeout: 10000 });
+    if (q.status === 2) {
+      const msg = (q.stderr || q.stdout || '').split('\n').find(Boolean) || 'qpdf check failed';
+      return { ok: false, fatal: true, reason: `corrupt PDF (${msg.trim()})` };
+    }
+    if (!hasEof || q.status === 3) {
+      const reasons = [];
+      if (!hasEof) reasons.push('missing %%EOF marker (truncated)');
+      if (q.status === 3) reasons.push('qpdf reported structural warnings');
+      return { ok: false, fatal: false, reason: reasons.join('; ') };
+    }
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, fatal: true, reason: err.message };
+  } finally {
+    if (fd !== undefined) try { fs.closeSync(fd); } catch (_) {}
+  }
+}
+
 /** Check if a PDF is password-protected / locked (sub-20ms) */
 function checkPdfLock(filePath) {
   try {
@@ -351,8 +395,25 @@ async function main() {
       if (ans.trim().toLowerCase() !== 'y') { skipped++; continue; }
     }
 
-    // 2. Encryption / Password lock check (sub-20ms)
+    // 2. PDF integrity & encryption checks
     if (ext === '.pdf') {
+      const integrity = checkPdfIntegrity(filePath);
+      if (!integrity.ok) {
+        if (integrity.fatal) {
+          console.log(`\n   ❌ CORRUPTED PDF: ${integrity.reason}`);
+          console.log('      Refusing to upload an unreadable PDF to R2.');
+          skipped++;
+          continue;
+        }
+        console.log(`\n   ⚠️  PDF INTEGRITY WARNING: ${integrity.reason}`);
+        const ans = await ask('      Upload anyway? [y/N]: ');
+        if (ans.trim().toLowerCase() !== 'y') {
+          console.log('   ⏭️  Skipped damaged PDF.');
+          skipped++;
+          continue;
+        }
+      }
+
       const lockCheck = checkPdfLock(filePath);
       if (lockCheck.locked) {
         console.log(`\n   🔒 LOCKED DOCUMENT: This PDF is password-protected (${lockCheck.reason}).`);
