@@ -1,0 +1,60 @@
+/* Christmas theme: active all December via html.xmas (see /seasonal.js).
+   Gentle on purpose: a candy-cane edge, a few drifting snowflakes in the header,
+   a festive splash. Content areas are untouched. Dark mode gets its own softer variants. */
+
+/* Header: snow layer sits above the gradient and below the content */
+html.xmas .header { position: relative; isolation: isolate; }
+
+html.xmas .header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,0.85) 0 2px, transparent 2.5px),
+        radial-gradient(circle, rgba(255,255,255,0.65) 0 1.5px, transparent 2px),
+        radial-gradient(circle, rgba(255,255,255,0.5) 0 1px, transparent 1.5px);
+    background-size: 90px 90px, 130px 130px, 60px 60px;
+    background-position: 10px 0, 55px 30px, 25px 15px;
+    animation: xmas-snow 14s linear infinite;
+}
+
+/* Candy-cane edge along the bottom of the header */
+html.xmas .header::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 0;
+    height: 4px;
+    border-radius: 4px 4px 0 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(-45deg, #d32f2f 0 8px, #ffffff 8px 16px, #2e7d32 16px 24px);
+    opacity: 0.95;
+}
+
+@keyframes xmas-snow {
+    to { background-position: 10px 90px, 55px 160px, 25px 75px; }
+}
+
+html.xmas .header h1::before { content: "🎄 "; }
+
+/* Nav pills: red on hover, a green level pill */
+html.xmas .header nav a:hover { color: #c62828; }
+
+/* Splash: festive book spines and a tree beside the title */
+html.xmas .sp-spine:nth-child(3n+1) { --c: #c62828 !important; }
+html.xmas .sp-spine:nth-child(3n+2) { --c: #2e7d32 !important; }
+html.xmas .sp-spine:nth-child(3n)   { --c: #f9a825 !important; }
+html.xmas .sp-title::after { content: " 🎄"; }
+
+/* Dark mode: calmer snow and candy edge */
+html.xmas.dark .header::before { opacity: 0.55; }
+html.xmas.dark .header::after  { opacity: 0.7; }
+html.xmas.dark .header nav a:hover { color: #ef9a9a; background-color: rgba(255,255,255,0.12); }
+
+@media (prefers-reduced-motion: reduce) {
+    html.xmas .header::before { animation: none; }
+}
