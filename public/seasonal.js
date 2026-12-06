@@ -190,6 +190,7 @@
     var memTaps = readInt(TAP_KEY, 0), memMsg = readInt(MSG_KEY, 0), lastBurst = 0;
 
     function pop() {
+      try { localStorage.setItem(TOUR_KEY, String(year)); } catch (e) {}   // discovered the logo tap: no tour needed
       var t = Date.now();
       wrap.classList.remove('xmas-shake');
       void wrap.offsetWidth;                     // restart the animation
@@ -231,11 +232,16 @@
 
   /* ---------- "Tap the logo" spotlight tour ---------- */
   var TOUR_KEY = 'wy_xmas_tour';
+  var TOUR_SKIPS_KEY = 'wy_xmas_tour_skips';
+  var MAX_TOUR_SKIPS = 5;
 
   function tourDue() {
     if (force === 'xmastour') return true;
     if (window.__arrivedViaFileDeepLink) return false;       // came for a specific file: don't interrupt
-    try { return localStorage.getItem(TOUR_KEY) !== String(year); } catch (e) { return false; }
+    try {
+      if (localStorage.getItem(TOUR_KEY) === String(year)) return false;
+      return readInt(TOUR_SKIPS_KEY, 0) < MAX_TOUR_SKIPS;
+    } catch (e) { return false; }
   }
 
   function splashActive() {
@@ -277,7 +283,7 @@
     var r0 = wrap.getBoundingClientRect();
     if (r0.width < 20 || r0.height < 20 || r0.top < 0 || r0.bottom > window.innerHeight) return;   // logo not visible
     if (document.getElementById('updateToast') || logoCovered()) return;                            // something is on top of it
-    if (force !== 'xmastour' && !flagOnce(TOUR_KEY, String(year))) return;                          // seen before
+    if (!tourDue()) return;                                                                         // tapped or skipped 5 times
 
     var lastFocus = document.activeElement;
     var el = document.createElement('div');
@@ -317,7 +323,7 @@
       tip.style.setProperty('--ax', Math.max(16, Math.min(left + w / 2 - tx - 7, tw - 30)) + 'px');
     }
 
-    function close(tapLogo) {
+    function close(tapLogo, interrupted) {
       if (!open) return;
       open = false;
       if (watcher) watcher.disconnect();
@@ -327,6 +333,13 @@
       root.classList.remove('xmas-tour-lock');
       el.classList.remove('show');
       setTimeout(function () { el.remove(); }, reduced() ? 0 : 250);
+      if (force !== 'xmastour') {
+        if (tapLogo) {
+          try { localStorage.setItem(TOUR_KEY, String(year)); } catch (e) {}
+        } else if (!interrupted) {
+          writeInt(TOUR_SKIPS_KEY, readInt(TOUR_SKIPS_KEY, 0) + 1);
+        }
+      }
       try { if (typeof trackEvent === 'function') trackEvent(tapLogo ? 'xmas_tour_tapped' : 'xmas_tour_skipped'); } catch (e) {}
       if (tapLogo) setTimeout(function () { wrap.click(); }, 60);        // the real logo effect plays right away
       else if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
@@ -356,8 +369,7 @@
     if (window.MutationObserver) {                  // the update banner can arrive late and cover the logo
       watcher = new MutationObserver(function () {
         if (open && document.getElementById('updateToast')) {
-          try { localStorage.removeItem(TOUR_KEY); } catch (e) {}   // not really seen: try again next visit
-          close(false);
+          close(false, true);                                       // interrupted, not skipped: try again next visit
         }
       });
       watcher.observe(document.body, { childList: true });
