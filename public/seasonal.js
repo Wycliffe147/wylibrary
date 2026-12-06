@@ -183,14 +183,24 @@
     try { return localStorage.getItem(TOUR_KEY) !== String(year); } catch (e) { return false; }
   }
 
-  // Wait until nothing else is on screen (splash, What's New guide, install prompt, Christmas card).
+  // True when something else (an update banner, a popup...) sits on top of the logo.
+  function logoCovered() {
+    var w = document.querySelector('.header .logo-wrap');
+    if (!w || typeof document.elementFromPoint !== 'function') return false;
+    var r = w.getBoundingClientRect();
+    var hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    return !!hit && !w.contains(hit);
+  }
+
+  // Wait until nothing else is on screen (splash, What's New guide, install prompt, Christmas card, update banner).
   function whenClear(fn, started) {
     started = started || Date.now();
     var im = document.getElementById('installModal');
     var busy = document.hidden ||
-      !!document.querySelector('#splash:not(.out), .wn-overlay, .xmas-card-wrap') ||
+      !!document.querySelector('#splash:not(.out), .wn-overlay, .xmas-card-wrap, #updateToast') ||
       root.classList.contains('wn-lock') ||
-      (im && !im.classList.contains('hidden'));
+      (im && !im.classList.contains('hidden')) ||
+      logoCovered();
     if (busy) {
       if (Date.now() - started < 90000) setTimeout(function () { whenClear(fn, started); }, 600);
       return;                                                 // gave up: it will show on the next visit
@@ -204,6 +214,7 @@
     if (force !== 'xmastour' && window.__arrivedViaFileDeepLink) return;
     var r0 = wrap.getBoundingClientRect();
     if (r0.width < 20 || r0.height < 20 || r0.top < 0 || r0.bottom > window.innerHeight) return;   // logo not visible
+    if (document.getElementById('updateToast') || logoCovered()) return;                            // something is on top of it
     if (force !== 'xmastour' && !flagOnce(TOUR_KEY, String(year))) return;                          // seen before
 
     var lastFocus = document.activeElement;
@@ -227,6 +238,7 @@
     var goBtn = el.querySelector('.xmas-tip-go');
     var skipBtn = el.querySelector('.xmas-tip-skip');
     var open = true;
+    var watcher = null;
 
     function place() {
       var r = wrap.getBoundingClientRect();
@@ -246,6 +258,7 @@
     function close(tapLogo) {
       if (!open) return;
       open = false;
+      if (watcher) watcher.disconnect();
       window.removeEventListener('resize', place);
       window.removeEventListener('orientationchange', place);
       document.removeEventListener('keydown', onKey);
@@ -278,6 +291,15 @@
     window.addEventListener('resize', place);
     window.addEventListener('orientationchange', place);
     document.addEventListener('keydown', onKey);
+    if (window.MutationObserver) {                  // the update banner can arrive late and cover the logo
+      watcher = new MutationObserver(function () {
+        if (open && document.getElementById('updateToast')) {
+          try { localStorage.removeItem(TOUR_KEY); } catch (e) {}   // not really seen: try again next visit
+          close(false);
+        }
+      });
+      watcher.observe(document.body, { childList: true });
+    }
     setTimeout(function () { if (open) place(); }, 300);                  // re-measure once images/fonts settle
     requestAnimationFrame(function () { el.classList.add('show'); try { goBtn.focus({ preventScroll: true }); } catch (e) {} });
     try { if (typeof trackEvent === 'function') trackEvent('xmas_tour_shown'); } catch (e) {}
