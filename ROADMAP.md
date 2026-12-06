@@ -236,7 +236,8 @@
   - `Exams/Mock Exams/` - School mock/end-of-term papers (kept separate)
 - **Why:** Official MANEB papers are what students most urgently need; mixing them with school mocks makes them harder to find.
 - **Resource offer:** Community member has offered to supply MANEB papers 2000-2026 for English, Maths, Physics, Chemistry, Biology, Computer Studies, Agriculture, Geography.
-- **Priority:** Medium / Plan during Exams/ folder audit pass (after Books/ audit completes).
+- **Scope note (checked Dec 6, 2026):** 2,174 files across 22 subjects (280 currently have `MANEB` in the filename). Physical R2 move on Bucket 2 (`copy_object` + `delete_object`), decide how `Marking Keys/` and non-`MANEB`-named official papers are classified, then update dual catalogs and run `npm run ids && npm run audit` so `id-map.json` keeps saved offline books linked.
+- **Priority:** Medium / Dedicated batch task (kept separate from feature releases).
 
 ### 25. Play Store Distribution
 - **Goal:** Get Wylibrary on Google Play Store.
