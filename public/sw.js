@@ -1,7 +1,7 @@
 // Wylibrary Service Worker - v10.0
 // Network-First with Cache Fallback for seamless online updates & full offline resilience
 
-const CACHE_NAME = 'wylibrary-v96-20261206-v12-1';
+const CACHE_NAME = 'wylibrary-v97-20261206-xmas-hat';
 
 // Update notification metadata (hybrid system):
 // Set type to 'auto' to let the app automatically detect materials vs features,
