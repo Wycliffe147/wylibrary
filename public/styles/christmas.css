@@ -257,6 +257,31 @@ html.xmas.dark .header nav a:hover { color: #ef9a9a; background-color: rgba(255,
 html.dark .xmas-card { background: linear-gradient(160deg, #8e1b1b, #5f1212 55%, #12401a); }
 
 /* ---------- Reduced motion ---------- */
+/* ---------- Bottom seasonal toast (keeps header & title flip unobstructed) ---------- */
+.xmas-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 84px;
+    transform: translate(-50%, 10px);
+    width: max-content;
+    max-width: min(360px, calc(100vw - 28px));
+    padding: 11px 18px;
+    border-radius: 16px;
+    background: #1b5e20;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    z-index: 10900;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.xmas-toast.show { opacity: 1; transform: translate(-50%, 0); }
+html.dark .xmas-toast { background: #1e3a24; border: 1px solid rgba(255, 215, 64, 0.3); color: #f4f7fb; }
+
 @media (prefers-reduced-motion: reduce) {
     html.xmas .header::before,
     html.xmas .xmas-lights::before,
@@ -265,5 +290,5 @@ html.dark .xmas-card { background: linear-gradient(160deg, #8e1b1b, #5f1212 55%,
     html.xmas .xmas-lights::after { opacity: 1; }
     .xmas-card, .xmas-card-wrap { animation: none; }
     html.xmas .header .logo-wrap.xmas-shake { animation: none; }
-    .xmas-tour, .xmas-tour-ring::after { transition: none; animation: none; }
+    .xmas-tour, .xmas-tour-ring::after, .xmas-toast { transition: none; animation: none; }
 }

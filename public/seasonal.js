@@ -52,7 +52,21 @@
   }
 
   function titleFlip(text, ms) { if (typeof flipTitleTo === 'function') flipTitleTo(text, ms); }
-  function toast(text) { if (typeof showToast === 'function') showToast(text); }
+  function toast(text) {
+    var prev = document.querySelector('.xmas-toast');
+    if (prev) prev.remove();
+    var el = document.createElement('div');
+    el.className = 'xmas-toast';
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-live', 'polite');
+    el.textContent = text;
+    document.body.appendChild(el);
+    requestAnimationFrame(function () { el.classList.add('show'); });
+    setTimeout(function () {
+      el.classList.remove('show');
+      setTimeout(function () { el.remove(); }, reduced() ? 0 : 250);
+    }, 4200);
+  }
   function reduced() {
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
@@ -136,15 +150,15 @@
   var MSG_KEY = 'wy_xmas_msg';
   var SURPRISE_MSGS = [
     { title: '🎅 Ho ho ho!', text: '🎅 Ho ho ho! Merry Christmas & happy studying!' },
-    { title: '🌟 Unto us a Savior!', text: '🌟 "Today in the town of David a Savior has been born to you." — Luke 2:11' },
-    { title: '❄️ Let it snow!', text: "❄️ Snow day! Keep going — you've got this." },
-    { title: '🕊️ Peace on earth!', text: '🕊️ "Glory to God in the highest, and on earth peace!" — Luke 2:14' },
+    { title: '🌟 Unto us a Savior!', text: '🌟 "Today in the town of David a Savior has been born to you." - Luke 2:11' },
+    { title: '❄️ Let it snow!', text: "❄️ Snow day! Keep going, you've got this." },
+    { title: '🕊️ Peace on earth!', text: '🕊️ "Glory to God in the highest, and on earth peace!" - Luke 2:14' },
     { title: '🎁 Gift of knowledge!', text: '🎁 The best gift you can give yourself is good prep!' },
-    { title: '💪 You can do it!', text: '💪 "I can do all things through Christ who strengthens me." — Philippians 4:13' },
-    { title: '⭐ Shine bright!', text: '⭐ One past paper at a time — future you will thank you.' },
-    { title: '📖 Ask for wisdom', text: '📖 "If any of you lacks wisdom, ask God, who gives generously to all." — James 1:5' },
+    { title: '💪 You can do it!', text: '💪 "I can do all things through Christ who strengthens me." - Philippians 4:13' },
+    { title: '⭐ Shine bright!', text: '⭐ One past paper at a time. Future you will thank you.' },
+    { title: '📖 Ask for wisdom', text: '📖 "If any of you lacks wisdom, ask God, who gives generously to all." - James 1:5' },
     { title: '🔔 Keep ringing!', text: '🔔 Little by little, a little becomes a lot.' },
-    { title: '✨ Plans for hope', text: '✨ "\'For I know the plans I have for you,\' declares the Lord, \'plans to give you hope and a future.\'" — Jer. 29:11' }
+    { title: '✨ Plans for hope', text: '✨ "\'For I know the plans I have for you,\' declares the Lord, \'plans to give you hope and a future.\'" - Jer. 29:11' }
   ];
 
   function readInt(key, fallback) {
