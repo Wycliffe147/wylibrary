@@ -1,10 +1,12 @@
-/* Christmas theme: active all December via html.xmas (see /seasonal.js).
-   Gentle on purpose: a candy-cane edge, a few drifting snowflakes in the header,
-   a festive splash. Content areas are untouched. Dark mode gets its own softer variants. */
+/* Christmas theme: on all December via html.xmas (see /seasonal.js).
+   Layers: string lights, Santa hat, candy edge and snow in the header, festive splash,
+   plus a Dec 24/25 greeting card and falling snow (html.xmas-day).
+   Content areas stay untouched. Dark mode has softer variants. */
 
-/* Header: snow layer sits above the gradient and below the content */
-html.xmas .header { position: relative; isolation: isolate; }
+/* ---------- Header ---------- */
+html.xmas .header { position: relative; isolation: isolate; padding-top: 22px; }
 
+/* snow drifting inside the header (above the gradient, below the content) */
 html.xmas .header::before {
     content: "";
     position: absolute;
@@ -20,41 +22,154 @@ html.xmas .header::before {
     background-position: 10px 0, 55px 30px, 25px 15px;
     animation: xmas-snow 14s linear infinite;
 }
+@keyframes xmas-snow { to { background-position: 10px 90px, 55px 160px, 25px 75px; } }
 
-/* Candy-cane edge along the bottom of the header */
+/* candy-cane edge */
 html.xmas .header::after {
     content: "";
     position: absolute;
-    left: 14px;
-    right: 14px;
-    bottom: 0;
+    left: 14px; right: 14px; bottom: 0;
     height: 4px;
     border-radius: 4px 4px 0 0;
     pointer-events: none;
     background: repeating-linear-gradient(-45deg, #d32f2f 0 8px, #ffffff 8px 16px, #2e7d32 16px 24px);
-    opacity: 0.95;
 }
 
-@keyframes xmas-snow {
-    to { background-position: 10px 90px, 55px 160px, 25px 75px; }
+/* string lights: two layers of bulbs that twinkle in opposite phase */
+.xmas-lights { display: none; }
+html.xmas .xmas-lights {
+    display: block;
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 18px;
+    z-index: 1;
+    pointer-events: none;
+    border-radius: 10px 10px 0 0;
+    overflow: hidden;
+    border-top: 2px solid rgba(0, 40, 20, 0.45);
+}
+html.xmas .xmas-lights::before,
+html.xmas .xmas-lights::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-repeat: repeat-x;
+    background-size: 56px 18px;
+}
+html.xmas .xmas-lights::before {
+    background-image:
+        radial-gradient(circle at 7px 9px,  #ff5252 0 3px, rgba(255,82,82,0.35) 3.5px, transparent 8px),
+        radial-gradient(circle at 35px 9px, #40c4ff 0 3px, rgba(64,196,255,0.35) 3.5px, transparent 8px);
+    animation: xmas-twinkle 1.6s ease-in-out infinite alternate;
+}
+html.xmas .xmas-lights::after {
+    background-image:
+        radial-gradient(circle at 21px 9px, #69f0ae 0 3px, rgba(105,240,174,0.35) 3.5px, transparent 8px),
+        radial-gradient(circle at 49px 9px, #ffd740 0 3px, rgba(255,215,64,0.35) 3.5px, transparent 8px);
+    animation: xmas-twinkle 1.6s ease-in-out infinite alternate-reverse;
+}
+@keyframes xmas-twinkle { from { opacity: 0.35; } to { opacity: 1; } }
+
+/* Santa hat on the logo (top-left, so it never meets the offline badge at bottom-right) */
+html.xmas .header .logo-wrap::before {
+    content: "";
+    position: absolute;
+    top: -15px; left: -9px;
+    width: 38px; height: 33px;
+    z-index: 2;
+    pointer-events: none;
+    transform: rotate(-16deg);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 56'%3E%3Cpath d='M6 44C10 14 30 4 50 14C44 18 46 30 58 44Z' fill='%23d32f2f'/%3E%3Crect x='2' y='40' width='60' height='13' rx='6.5' fill='%23fff'/%3E%3Ccircle cx='52' cy='13' r='7' fill='%23fff'/%3E%3C/svg%3E") center / contain no-repeat;
+    filter: drop-shadow(0 1px 1px rgba(0,0,0,0.3));
 }
 
-html.xmas .header h1::before { content: "🎄 "; }
-
-/* Nav pills: red on hover, a green level pill */
 html.xmas .header nav a:hover { color: #c62828; }
 
-/* Splash: festive book spines and a tree beside the title */
+/* ---------- Splash ---------- */
 html.xmas .sp-spine:nth-child(3n+1) { --c: #c62828 !important; }
 html.xmas .sp-spine:nth-child(3n+2) { --c: #2e7d32 !important; }
 html.xmas .sp-spine:nth-child(3n)   { --c: #f9a825 !important; }
 html.xmas .sp-title::after { content: " 🎄"; }
 
-/* Dark mode: calmer snow and candy edge */
+/* ---------- Falling snow (welcome burst + Dec 24/25) ---------- */
+.xmas-snow {
+    position: fixed;
+    inset: 0;
+    z-index: 1400;
+    pointer-events: none;
+    overflow: hidden;
+}
+.xmas-snow span {
+    position: absolute;
+    top: -12px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0.9;
+    box-shadow: 0 0 3px rgba(0, 50, 110, 0.4);
+    animation: xmas-fall var(--dur, 8s) linear var(--delay, 0s) infinite;
+    will-change: transform;
+}
+.xmas-snow-once span { animation-iteration-count: 1; animation-fill-mode: backwards; }
+.xmas-snow-soft span { opacity: 0.75; }
+@keyframes xmas-fall {
+    from { transform: translate3d(0, -4vh, 0); }
+    to   { transform: translate3d(var(--drift, 0px), 106vh, 0); }
+}
+
+/* ---------- Dec 24/25 greeting card ---------- */
+.xmas-card-wrap {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(8, 20, 40, 0.55);
+    animation: xmas-fade-in 0.35s ease;
+}
+.xmas-card-wrap.out { opacity: 0; transition: opacity 0.3s ease; }
+.xmas-card {
+    width: 100%;
+    max-width: 340px;
+    text-align: center;
+    color: #fff;
+    padding: 26px 22px 22px;
+    border-radius: 20px;
+    background: linear-gradient(160deg, #c62828, #8e1b1b 55%, #1b5e20);
+    border: 3px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    animation: xmas-pop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.xmas-card-emoji { font-size: 3rem; line-height: 1; margin-bottom: 6px; }
+.xmas-card h2 { margin: 0 0 8px; font-size: 1.6rem; }
+.xmas-card p { margin: 0 0 18px; line-height: 1.45; font-size: 1rem; }
+.xmas-card-btn {
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    padding: 10px 26px;
+    border-radius: 25px;
+    background: #fff;
+    color: #b71c1c;
+}
+@keyframes xmas-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes xmas-pop { from { opacity: 0; transform: scale(0.8) translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Dark mode ---------- */
 html.xmas.dark .header::before { opacity: 0.55; }
 html.xmas.dark .header::after  { opacity: 0.7; }
+html.xmas.dark .xmas-lights    { opacity: 0.85; }
 html.xmas.dark .header nav a:hover { color: #ef9a9a; background-color: rgba(255,255,255,0.12); }
+html.dark .xmas-card { background: linear-gradient(160deg, #8e1b1b, #5f1212 55%, #12401a); }
 
+/* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-    html.xmas .header::before { animation: none; }
+    html.xmas .header::before,
+    html.xmas .xmas-lights::before,
+    html.xmas .xmas-lights::after { animation: none; }
+    html.xmas .xmas-lights::before,
+    html.xmas .xmas-lights::after { opacity: 1; }
+    .xmas-card, .xmas-card-wrap { animation: none; }
 }
