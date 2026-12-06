@@ -273,6 +273,19 @@
   - `Books/English/ENGLISH_GRAMMAR_-kamoza-2-1-1.pdf` (minor missing `%%EOF`, recovers cleanly).
 - **Priority:** High / Search, find a clean PDF copy, and re-ingest via `npm run ingest`.
 
+### 28. Level Filter Auto-Reset Review (REMINDER)
+- **Context:** Currently, `level-reminder.js` keeps the selected level (`jce`/`msce`) after an 8h break and asks *"Still in JCE/MSCE view?"*.
+- **Follow-up:** Observe GA4 events (`level_search_hidden`, `level_search_switch`, `level_break_*`) and user feedback. If users are still getting confused searching outside their selected level, switch to auto-resetting to `all` after a set break period.
+- **Priority:** Medium / Review after observing live user behaviour.
+
+### 29. Deep Near-Duplicate & Quality Cleanup (REMINDER)
+- **Problem:** Some duplicates still slip through when filenames vary slightly (e.g. `Book 1` vs `Form 1`) and file sizes differ, making them look like distinct files.
+- **Action needed (for both folder cleanups and new resource ingestion):**
+  - Spot near-duplicates across naming variants (`Book N` vs `Form N`, abbreviations, etc.).
+  - Inspect and compare quality/weaknesses: keep the higher-quality/more complete file and remove the lower-quality duplicate.
+  - If two files are genuinely different editions/versions, explicitly label the edition/version in the filename.
+- **Priority:** Medium / Ongoing during Q&A, Zips, Books cleanups, and `npm run ingest`.
+
 ---
 
 ## 🧪 Development Workflow Reminder
