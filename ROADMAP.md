@@ -266,6 +266,13 @@
   - Unified / merged banner: When both offline and filtered to a level, gracefully merge or cycle the status (e.g. `Offline · 12 saved books | 🎓 MSCE`) to maintain a clean, zero-clutter interface.
 - **Priority:** Backlog / Saved for future design pass.
 
+### 27. Replace Missing/Corrupted Books (REMINDER)
+- **Book to find & re-add:** `Books/Mathematics/Excel & Succeed Secondary Mathematics Book 2.pdf` (`jce`, removed on Dec 6, 2026 because the R2 object was 6.5 MB of all-zero bytes).
+- **Optional clean replacements (currently truncated/damaged on Bucket 1):**
+  - `Books/Physics/Physics Short Notes - New Syllabus (All Forms).pdf` (partial image/stream corruption in later pages).
+  - `Books/English/ENGLISH_GRAMMAR_-kamoza-2-1-1.pdf` (minor missing `%%EOF`, recovers cleanly).
+- **Priority:** High / Search, find a clean PDF copy, and re-ingest via `npm run ingest`.
+
 ---
 
 ## 🧪 Development Workflow Reminder
