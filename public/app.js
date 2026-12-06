@@ -1553,7 +1553,7 @@ async function _renderFolder(category, subFolder) {
         </div>
         <div class="search-container">
             <div class="search-input-wrapper">
-                <input type="text" id="searchInput" placeholder="Search in this folder..." autocomplete="off" />
+                <input type="text" id="searchInput" placeholder="${levelOn ? 'Search ' + LEVEL_INFO[currentLevel].short + ' in this folder...' : 'Search in this folder...'}" autocomplete="off" />
                 <button type="button" id="searchClearBtn" class="search-clear-btn hidden" aria-label="Clear search">✕</button>
             </div>
         </div>
@@ -1795,6 +1795,7 @@ async function _renderFolder(category, subFolder) {
 
         if (results.length === 0) {
             const hiddenMatches = levelOn ? searchCatalog(allFiles, category, subFolder, query, true).length : 0;
+            if (hiddenMatches > 0 && window.reportLevelHidden) window.reportLevelHidden(hiddenMatches, "none");
             grid.innerHTML = `<p class="empty-state">No files found for "<strong>${query}</strong>" in this folder.</p>`
                 + (hiddenMatches > 0 ? `
                     <div class="level-empty">
@@ -1805,6 +1806,20 @@ async function _renderFolder(category, subFolder) {
             if (showAllBtn) showAllBtn.addEventListener("click", () => setLevel("all"));
             updateSelectAllToggleText();
             return;
+        }
+
+        if (levelOn) {
+            // Some matches exist in the other level: say so (not only when nothing matched).
+            const hiddenMore = searchCatalog(allFiles, category, subFolder, query, true).length - results.length;
+            if (hiddenMore > 0) {
+                const note = document.createElement("div");
+                note.className = "level-more";
+                note.innerHTML = `<span>${hiddenMore} more match${hiddenMore !== 1 ? "es" : ""} in other levels.</span>`
+                    + `<button type="button" class="level-more-btn" data-level-all>Show all levels</button>`;
+                note.querySelector("[data-level-all]").addEventListener("click", () => setLevel("all"));
+                grid.appendChild(note);
+                if (window.reportLevelHidden) window.reportLevelHidden(hiddenMore, "partial");
+            }
         }
 
         results.forEach(item => {

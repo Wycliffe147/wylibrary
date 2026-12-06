@@ -1,7 +1,7 @@
 // Wylibrary Service Worker - v10.0
 // Network-First with Cache Fallback for seamless online updates & full offline resilience
 
-const CACHE_NAME = 'wylibrary-v85-20261206-remove-corrupt-math';
+const CACHE_NAME = 'wylibrary-v86-20261206-level-reminder';
 
 // Update notification metadata (hybrid system):
 // Set type to 'auto' to let the app automatically detect materials vs features,
@@ -53,6 +53,8 @@ const CORE_ASSETS = [
   '/styles/whats-new.css',
   '/styles/christmas.css',
   '/seasonal.js',
+  '/level-reminder.js',
+  '/styles/level-reminder.css',
   '/whats-new.js',
   '/manifest.json'
 ];

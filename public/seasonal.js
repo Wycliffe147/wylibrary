@@ -183,6 +183,13 @@
     try { return localStorage.getItem(TOUR_KEY) !== String(year); } catch (e) { return false; }
   }
 
+  function splashActive() {
+    var el = document.getElementById('splash');
+    if (!el || root.classList.contains('no-splash')) return false;
+    var cs = window.getComputedStyle(el);
+    return !(cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0);
+  }
+
   // True when something else (an update banner, a popup...) sits on top of the logo.
   function logoCovered() {
     var w = document.querySelector('.header .logo-wrap');
@@ -192,12 +199,12 @@
     return !!hit && !w.contains(hit);
   }
 
-  // Wait until nothing else is on screen (splash, What's New guide, install prompt, Christmas card, update banner).
+  // Wait until nothing else is on screen (splash, What's New guide, install prompt, Christmas card).
   function whenClear(fn, started) {
     started = started || Date.now();
     var im = document.getElementById('installModal');
-    var busy = document.hidden ||
-      !!document.querySelector('#splash:not(.out), .wn-overlay, .xmas-card-wrap, #updateToast') ||
+    var busy = document.hidden || splashActive() ||
+      !!document.querySelector('.wn-overlay, .xmas-card-wrap, .xmas-tour, #updateToast') ||
       root.classList.contains('wn-lock') ||
       (im && !im.classList.contains('hidden')) ||
       logoCovered();
