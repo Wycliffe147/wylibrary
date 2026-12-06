@@ -116,6 +116,13 @@
     font-weight: 700;
     cursor: pointer;
 }
+.level-btn-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.level-more .level-btn-row { justify-content: flex-start; }
+.level-btn-alt {                       /* the secondary "Show all levels" button */
+    background: transparent !important;
+    color: inherit !important;
+    border: 1.5px solid currentColor !important;
+}
 html.dark .level-more { background: #3a3220; border-color: #7a6320; color: #f5e6b8; }
 
 @media (prefers-reduced-motion: reduce) {

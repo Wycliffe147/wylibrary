@@ -1801,10 +1801,15 @@ async function _renderFolder(category, subFolder) {
                 + (hiddenMatches > 0 ? `
                     <div class="level-empty">
                         <p>${hiddenMatches} more match${hiddenMatches !== 1 ? "es" : ""} in ${otherShort}.</p>
-                        <button type="button" class="level-empty-btn" data-level-switch>Switch to ${otherShort}</button>
+                        <div class="level-btn-row">
+                            <button type="button" class="level-empty-btn" data-level-switch>Switch to ${otherShort}</button>
+                            <button type="button" class="level-empty-btn level-btn-alt" data-level-all>Show all levels</button>
+                        </div>
                     </div>` : "");
             const switchBtn = grid.querySelector("[data-level-switch]");
-            if (switchBtn) switchBtn.addEventListener("click", () => switchLevelKeepingSearch(otherLevelOf(currentLevel), query, "none"));
+            if (switchBtn) switchBtn.addEventListener("click", () => switchLevelKeepingSearch(otherLevelOf(currentLevel), query, "none", category, subFolder));
+            const allBtn = grid.querySelector("[data-level-all]");
+            if (allBtn) allBtn.addEventListener("click", () => switchLevelKeepingSearch("all", query, "none", category, subFolder));
             updateSelectAllToggleText();
             return;
         }
@@ -1818,8 +1823,12 @@ async function _renderFolder(category, subFolder) {
                 const otherLevel = otherLevelOf(currentLevel);
                 const otherShort = LEVEL_INFO[otherLevel].short;
                 note.innerHTML = `<span>${hiddenMore} more match${hiddenMore !== 1 ? "es" : ""} in ${otherShort}.</span>`
-                    + `<button type="button" class="level-more-btn" data-level-switch>Switch to ${otherShort}</button>`;
-                note.querySelector("[data-level-switch]").addEventListener("click", () => switchLevelKeepingSearch(otherLevel, query, "partial"));
+                    + `<span class="level-btn-row">`
+                    + `<button type="button" class="level-more-btn" data-level-switch>Switch to ${otherShort}</button>`
+                    + `<button type="button" class="level-more-btn level-btn-alt" data-level-all>Show all levels</button>`
+                    + `</span>`;
+                note.querySelector("[data-level-switch]").addEventListener("click", () => switchLevelKeepingSearch(otherLevel, query, "partial", category, subFolder));
+                note.querySelector("[data-level-all]").addEventListener("click", () => switchLevelKeepingSearch("all", query, "partial", category, subFolder));
                 grid.appendChild(note);
                 if (window.reportLevelHidden) window.reportLevelHidden(hiddenMore, "partial");
             }
@@ -1833,14 +1842,17 @@ async function _renderFolder(category, subFolder) {
 
     searchInput.addEventListener("input", handleSearch);
 
-    // Came here from "Switch to JCE/MSCE" in a search hint: put the typed query back.
+    // Came here from a level button in a search hint: put the typed query back.
+    // It is kept briefly so a second render of the same folder restores it again; typing ends it.
     const pendingSearch = window.__pendingSearch;
-    window.__pendingSearch = null;
-    if (pendingSearch && pendingSearch.query && pendingSearch.hash === (window.location.hash || "")
-            && Date.now() - pendingSearch.t < 5000) {
+    if (pendingSearch && pendingSearch.query && pendingSearch.category === category
+            && (pendingSearch.subFolder || "") === (subFolder || "") && Date.now() - pendingSearch.t < 8000) {
         searchInput.value = pendingSearch.query;
         searchClearBtn.classList.remove("hidden");
         handleSearch();
+        searchInput.addEventListener("input", () => { window.__pendingSearch = null; }, { once: true });
+    } else {
+        window.__pendingSearch = null;
     }
 
     // Track search queries (debounced - fires 1.5 s after user stops typing)
@@ -1875,8 +1887,8 @@ function updateLevelButton() {
 function otherLevelOf(level) { return level === "jce" ? "msce" : "jce"; }
 
 // Switch level from a search hint without losing what was typed in the folder search box.
-function switchLevelKeepingSearch(level, query, kind) {
-    window.__pendingSearch = { query: query || "", hash: window.location.hash || "", t: Date.now() };
+function switchLevelKeepingSearch(level, query, kind, category, subFolder) {
+    window.__pendingSearch = { query: query || "", category: category, subFolder: subFolder || "", t: Date.now() };
     trackEvent("level_search_switch", { to: level, kind: kind || "" });
     setLevel(level);
 }
