@@ -2188,7 +2188,7 @@ async function updateLastUpdated() {
 }
 
 async function shareSite() {
-    const shareText = "Check out Wycliffe's e-library\nFree academic resources and MANEB past papers (JCE & MSCE)";
+    const shareText = "Check out Wycliffe's e-library\nFree academic resources and MANEB past papers (JCE & MSCE)\n👉";
     const shareUrl = window.location.origin;
     const shareData = {
         title: "Wycliffe's e-library",
@@ -2200,7 +2200,7 @@ async function shareSite() {
         if (navigator.share) {
             await navigator.share(shareData);
         } else {
-            await navigator.clipboard.writeText(`${shareText}\n👉 ${shareUrl}`);
+            await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
             showToast("🔗 Link copied to clipboard!");
         }
     } catch (err) {
@@ -2290,7 +2290,7 @@ function applyPendingHighlight() {
 
 async function shareFile(name, path) {
     const url = fileDeepLink(path);
-    const shareText = `From Wycliffe's e-library\n${name}`;
+    const shareText = `From Wycliffe's e-library\n${name}\n👉`;
     const shareData = {
         title: name,
         text: shareText,
@@ -2301,7 +2301,7 @@ async function shareFile(name, path) {
         if (navigator.share) {
             await navigator.share(shareData);
         } else {
-            await navigator.clipboard.writeText(`${shareText}\n👉 ${url}`);
+            await navigator.clipboard.writeText(`${shareText} ${url}`);
             showToast("🔗 Link copied to clipboard!");
         }
         trackEvent("file_share", { file_name: name, file_path: path });
