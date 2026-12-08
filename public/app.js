@@ -2240,6 +2240,16 @@ async function openSharedFile(key) {
         return;
     }
 
+    if (isLevelFilterActive() && !matchesLevel(entry)) {
+        const fileLevel = getFileLevel(entry);
+        const levelLabel = LEVEL_INFO[fileLevel] ? LEVEL_INFO[fileLevel].short : "other";
+        currentLevel = "all";
+        try { localStorage.setItem(LEVEL_KEY, "all"); } catch (e) {}
+        updateLevelButton();
+        stopLevelFlipInterval();
+        showToast(`📚 Switched to All levels to show this ${levelLabel} file`);
+    }
+
     const category = parts[0];
     const subFolder = parts.slice(1, -1).join("/");
     const hash = subFolder
