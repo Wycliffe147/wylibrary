@@ -668,7 +668,7 @@ function _renderAbout() {
                     Join fellow students, get notified about new resources, and share what you have:
                 </p>
                 <div class="social-links-grid reveal">
-                    <button type="button" class="social-badge-btn btn-whatsapp" onclick="trackEvent('join_community', { platform: 'whatsapp' }); window.open('https://chat.whatsapp.com/Ks3oJ046vMdInp4dR7pK3r', '_blank', 'noopener,noreferrer')">
+                    <button type="button" class="social-badge-btn btn-whatsapp" onclick="trackEvent('join_community', { platform: 'whatsapp' }); window.open('https://chat.whatsapp.com/EdeW2iA3gpE2tz3NHBflwA', '_blank', 'noopener,noreferrer')">
                         💬 WhatsApp Community
                     </button>
                     <button type="button" class="social-badge-btn btn-facebook" onclick="_showComingSoon('Facebook Page')">
@@ -727,7 +727,7 @@ function _renderRequest() {
             <ul>
                 <li>Email: <a href="mailto:wycliffemwanganda@gmail.com">Email me</a></li>
                 <li>WhatsApp (Direct): <a href="https://wa.me/265984153455" target="_blank">Let's talk</a></li>
-                <li>WhatsApp Community: <a href="https://chat.whatsapp.com/Ks3oJ046vMdInp4dR7pK3r" target="_blank" rel="noopener noreferrer">Join Student Group</a></li>
+                <li>WhatsApp Community: <a href="https://chat.whatsapp.com/EdeW2iA3gpE2tz3NHBflwA" target="_blank" rel="noopener noreferrer">Join Student Group</a></li>
             </ul>
         </section>
     `;
