@@ -319,7 +319,15 @@
                 activeSaves.delete(id);
                 // Never leave a half-written copy behind (the old good copy, if any, is untouched).
                 if (cache) cache.delete(writeKey).catch(function () {});
-                if (err && err.name === 'AbortError') err.cancelled = true;
+                var wasCancelled = (signal && signal.aborted) || (err && err.name === 'AbortError');
+                if (wasCancelled) {
+                    if (err && typeof err === 'object') {
+                        err.cancelled = true;
+                    } else {
+                        err = new Error('Download cancelled.');
+                        err.cancelled = true;
+                    }
+                }
                 changed();
                 throw err;
             });
