@@ -492,7 +492,7 @@ async function loadAbout(push = true) {
 function _renderAbout() {
     const totalCount = (Array.isArray(catalog) && catalog.length > 0)
         ? catalog.length
-        : (parseInt(localStorage.getItem('wylibrary_catalog_count') || '0', 10) || 3035);
+        : (parseInt(localStorage.getItem('wylibrary_catalog_count') || '0', 10) || 2973);
     const totalBooks = totalCount.toLocaleString();
 
     app.innerHTML = `
@@ -523,7 +523,7 @@ function _renderAbout() {
                     <div class="about-stat-label">Academic Resources</div>
                 </div>
                 <div class="about-stat-card">
-                    <div class="about-stat-num">1,200+</div>
+                    <div class="about-stat-num">1,600+</div>
                     <div class="about-stat-label">Active Students</div>
                 </div>
                 <div class="about-stat-card">
