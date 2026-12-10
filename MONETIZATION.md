@@ -53,6 +53,22 @@ A **two-sided marketplace** (similar in concept to Amazon or Udemy, adapted for 
 
 ---
 
+## 4. Growth & Engagement: Competitions, Challenges & Giveaways
+
+Using small, exciting prizes (e.g. MWK 5,000 - 10,000) to spark word-of-mouth buzz, reward active students, and turn sharing into a fun community event.
+
+### Idea Examples
+- **Scavenger / Discovery Hunts:** *"First student to find [specific resource/answer] wins K5,000."* Drives exploration of the catalog and Practice quizzes.
+- **Top Active Student of the Month:** Reward the student who studies/uses the library the most in a given month (e.g. K10,000).
+- **Top Referrer / Sharer Challenge:** Reward students who share Wylibrary the most or bring in the most new classmates.
+- **Exam Season Study Streaks / Quiz Challenges:** Friendly subject leaderboards or timed quiz challenges ahead of JCE/MSCE mock and MANEB exams.
+
+### Why It Fits Wylibrary
+- Builds genuine excitement and peer-to-peer word-of-mouth without feeling like corporate advertising.
+- Can later be sponsored by partners (e.g. tutors, bookstores, or local youth brands) once the audience grows, turning a growth expense into a self-funding or profitable event.
+
+---
+
 ## Prerequisites Before Any Monetization
 
 1. **Continue catalog polish and core UX** (audits, Practice page, reliable search/offline).
