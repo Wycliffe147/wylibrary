@@ -274,6 +274,10 @@ html.dark .file-actions .btn-save-offline[data-mode="remove"]:hover {
     background-color: #276749;
 }
 
+html.dark .file-actions .btn-save-offline[data-mode="cancel"]:hover {
+    background-color: #dc2626;
+}
+
 html.dark .file-actions .btn-remove-saved {
     background-color: #334155;
     color: #fca5a5;

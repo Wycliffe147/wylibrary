@@ -470,6 +470,13 @@ html.dark .level-chip-btn.active {
 .file-actions .btn-save-offline[data-mode="update"]:hover:not(:disabled) {
     background-color: #92400e;
 }
+.file-actions .btn-save-offline[data-mode="cancel"] {
+    background-color: #0f766e;
+    color: #fff;
+}
+.file-actions .btn-save-offline[data-mode="cancel"]:hover {
+    background-color: #b91c1c;
+}
 .file-actions a.is-disabled {
     opacity: 0.45;
     cursor: not-allowed;

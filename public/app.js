@@ -1120,7 +1120,17 @@ function refreshFileCard(card) {
         a.title = block ? "Needs internet. Save it for offline while online." : "";
     });
 
-    if (btn.dataset.busy) return;
+    const activeSave = WyOffline.getActiveSave ? WyOffline.getActiveSave(info.id) : null;
+    if (activeSave) {
+        const pct = Math.round((activeSave.progress || 0) * 100);
+        btn.textContent = `${pct}% ✕`;
+        btn.dataset.mode = "cancel";
+        btn.disabled = false;
+        btn.title = "Saving in background - tap to cancel";
+        btn.setAttribute("aria-label", `Cancel saving (${pct}%)`);
+        return;
+    }
+
     if (doc && doc.status === "outdated") {
         btn.textContent = "Update";
         btn.dataset.mode = "update";
@@ -1145,6 +1155,12 @@ function refreshAllFileCards() {
 
 async function onSaveButton(card, btn) {
     const info = card._docInfo;
+    if (btn.dataset.mode === "cancel") {
+        if (WyOffline.cancelSave && WyOffline.cancelSave(info.id)) {
+            showToast("Cancelled saving.");
+        }
+        return;
+    }
     if (btn.dataset.mode === "remove") {
         if (!confirm(`Remove "${info.name}" from offline storage?`)) return;
         try { await WyOffline.remove(info.id); }
@@ -1152,17 +1168,18 @@ async function onSaveButton(card, btn) {
         return;
     }
 
-    btn.dataset.busy = "1";
-    btn.disabled = true;
-    btn.title = "Saving for offline…";
-    btn.textContent = "0%";
+    btn.textContent = "0% ✕";
+    btn.dataset.mode = "cancel";
+    btn.disabled = false;
+    btn.title = "Saving in background - tap to cancel";
     try {
-        await WyOffline.save(info, p => { btn.textContent = `${Math.round(p * 100)}%`; });
+        await WyOffline.save(info);
         trackEvent("offline_save", { file_name: info.name, file_path: info.path });
     } catch (err) {
-        showToast("⚠️ " + (err.message || "Could not save this file."));
+        if (!err || (err.name !== "AbortError" && !err.cancelled)) {
+            showToast("⚠️ " + ((err && err.message) || "Could not save this file."));
+        }
     } finally {
-        delete btn.dataset.busy;
         refreshFileCard(card);
     }
 }
@@ -1494,6 +1511,21 @@ window.addEventListener("wyoffline:changed", () => {
     updateSavedLink();
     refreshOfflineBanner();
     if (document.getElementById("savedList")) renderSavedList();
+});
+window.addEventListener("wyoffline:progress", (e) => {
+    const d = e && e.detail;
+    if (!d || !d.id) return;
+    const pct = Math.round((d.progress || 0) * 100);
+    document.querySelectorAll(".file-card").forEach(card => {
+        if (card.dataset.docId !== d.id) return;
+        const btn = card.querySelector(".btn-save-offline");
+        if (!btn) return;
+        btn.textContent = `${pct}% ✕`;
+        btn.dataset.mode = "cancel";
+        btn.disabled = false;
+        btn.title = "Saving in background - tap to cancel";
+        btn.setAttribute("aria-label", `Cancel saving (${pct}%)`);
+    });
 });
 
 // ─── Load Folder ─────────────────────────────────────────────────────────────

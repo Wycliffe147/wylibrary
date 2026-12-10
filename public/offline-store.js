@@ -82,6 +82,7 @@
     // ── State ────────────────────────────────────────────────────────────────
 
     var saved = new Map();      // id -> doc
+    var activeSaves = new Map(); // id -> { controller, progress, name, promise }
     var readyPromise = null;
 
     function supported() {
@@ -90,6 +91,28 @@
 
     function changed() {
         try { global.dispatchEvent(new CustomEvent('wyoffline:changed')); } catch (e) { /* ignore */ }
+    }
+
+    function emitProgress(id, progress, name) {
+        try {
+            global.dispatchEvent(new CustomEvent('wyoffline:progress', {
+                detail: { id: id, progress: progress, name: name || '' }
+            }));
+        } catch (e) { /* ignore */ }
+    }
+
+    function getActiveSave(id) {
+        var s = activeSaves.get(id);
+        return s ? { progress: s.progress, name: s.name } : null;
+    }
+
+    function cancelSave(id) {
+        var s = activeSaves.get(id);
+        if (!s) return false;
+        activeSaves.delete(id);
+        try { if (s.controller) s.controller.abort(); } catch (e) { /* ignore */ }
+        changed();
+        return true;
     }
 
     function ready() {
@@ -125,26 +148,34 @@
 
     // ── Save / remove ────────────────────────────────────────────────────────
 
-    function resolveSource(entry) {
+    function resolveSource(entry, signal) {
         var ext = (entry.name || entry.path || '').split('.').pop().toLowerCase();
         // Same-origin proxy: streams the file through Pages, so it never needs R2 CORS headers.
         var fallback = '/api/download?file=' + encodeURIComponent(entry.path) + '&mode=download';
         if (ext !== 'pdf') return Promise.resolve([fallback]);
         // PDFs: use the direct storage URL, the same one the PDF viewer uses.
-        return fetch('/api/pdf-url?file=' + encodeURIComponent(entry.path))
+        return fetch('/api/pdf-url?file=' + encodeURIComponent(entry.path), signal ? { signal: signal } : undefined)
             .then(function (r) { return r.ok ? r.json() : null; })
             .then(function (d) { return (d && d.url) ? [d.url, fallback] : [fallback]; })
-            .catch(function () { return [fallback]; });
+            .catch(function (err) {
+                if (err && err.name === 'AbortError') throw err;
+                return [fallback];
+            });
     }
 
     // Try each source in order. A direct storage URL can fail with a bare
     // "Failed to fetch" (missing CORS header, stale CDN copy); the same-origin
     // proxy is the safety net.
-    function fetchFirstWorking(urls) {
-        var lastErr = null;
+    function fetchFirstWorking(urls, signal) {
         return urls.reduce(function (chain, url) {
-            return chain.catch(function () {
-                return fetch(url).then(function (res) {
+            return chain.catch(function (prevErr) {
+                if (prevErr && prevErr.name === 'AbortError') throw prevErr;
+                if (signal && signal.aborted) {
+                    var abortErr = new Error('Download cancelled.');
+                    abortErr.name = 'AbortError';
+                    throw abortErr;
+                }
+                return fetch(url, signal ? { signal: signal } : undefined).then(function (res) {
                     if (!res.ok) throw new Error('Could not download the file (' + res.status + ').');
                     return res;
                 });
@@ -183,22 +214,34 @@
     function save(entry, onProgress) {
         if (!supported()) return Promise.reject(new Error('Offline saving is not supported in this browser.'));
         var id = entry.id;
+        if (activeSaves.has(id)) return activeSaves.get(id).promise;
+
         var key = keyFor(id);
         // Updating an existing copy? Write beside it and swap on success, so a
         // failed update can never destroy the good copy the user already has.
         var replacing = saved.has(id);
         var writeKey = replacing ? key + '~new' : key;
         var cache;
+        var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var signal = controller ? controller.signal : null;
+        var active = { controller: controller, progress: 0, name: entry.name || '', promise: null };
+        activeSaves.set(id, active);
+        emitProgress(id, 0, active.name);
 
-        return ready()
+        var promise = ready()
             .then(function () { return checkQuota(entry.size); })
             .then(function () {
+                if (signal && signal.aborted) {
+                    var abortErr = new Error('Download cancelled.');
+                    abortErr.name = 'AbortError';
+                    throw abortErr;
+                }
                 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
-                return Promise.all([caches.open(BUCKET), resolveSource(entry)]);
+                return Promise.all([caches.open(BUCKET), resolveSource(entry, signal)]);
             })
             .then(function (r) {
                 cache = r[0];
-                return fetchFirstWorking(r[1]);
+                return fetchFirstWorking(r[1], signal);
             })
             .then(function (res) {
                 var lenHeader = Number(res.headers.get('Content-Length')) || 0;
@@ -214,8 +257,19 @@
                     // Stream straight to disk (no big in-memory copy) while counting bytes.
                     var counter = new TransformStream({
                         transform: function (chunk, ctl) {
+                            if (signal && signal.aborted) {
+                                var abortErr = new Error('Download cancelled.');
+                                abortErr.name = 'AbortError';
+                                ctl.error(abortErr);
+                                return;
+                            }
                             received += chunk.byteLength;
-                            if (onProgress && total) onProgress(Math.min(received / total, 1));
+                            if (total) {
+                                var frac = Math.min(received / total, 1);
+                                active.progress = frac;
+                                if (onProgress) onProgress(frac);
+                                emitProgress(id, frac, active.name);
+                            }
                             ctl.enqueue(chunk);
                         }
                     });
@@ -255,16 +309,23 @@
                     status: 'ok'
                 };
                 return tx('readwrite', function (s) { return s.put(doc); }).then(function () {
+                    activeSaves.delete(id);
                     saved.set(id, doc);
                     changed();
                     return doc;
                 });
             })
             .catch(function (err) {
+                activeSaves.delete(id);
                 // Never leave a half-written copy behind (the old good copy, if any, is untouched).
                 if (cache) cache.delete(writeKey).catch(function () {});
+                if (err && err.name === 'AbortError') err.cancelled = true;
+                changed();
                 throw err;
             });
+
+        active.promise = promise;
+        return promise;
     }
 
     function remove(id) {
@@ -365,6 +426,8 @@
         list: list,
         count: count,
         save: save,
+        cancelSave: cancelSave,
+        getActiveSave: getActiveSave,
         remove: remove,
         getBlobUrl: getBlobUrl,
         exportFile: exportFile,

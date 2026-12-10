@@ -476,12 +476,96 @@
         const progressBarFill = document.getElementById('progress-bar-fill');
         const progressDetails = document.getElementById('progress-details');
 
-        function formatBytes(bytes) {
-            if (!bytes || bytes <= 0) return '0 B';
-            const k = 1024;
-            const sizes = ['B', 'KB', 'MB', 'GB'];
-            const i = Math.floor(Math.log(bytes) / Math.log(k));
-            return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+        // Secret temporary cache for recently opened (unsaved) PDFs so reopening
+        // during the same day doesn't re-download them. Separate from WyOffline.
+        const RECENT_CACHE = 'wylibrary-recent-docs';
+        const RECENT_META_KEY = 'wylibrary_recent_docs';
+        const RECENT_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
+        const RECENT_MAX_DOCS = 5;
+        const RECENT_MAX_BYTES = 50 * 1024 * 1024;
+        const RECENT_KEY_PREFIX = '/_recent/';
+
+        function getRecentKey() {
+            return RECENT_KEY_PREFIX + encodeURIComponent(params.get('id') || fileParam || '');
+        }
+
+        function readRecentMeta() {
+            try {
+                const raw = localStorage.getItem(RECENT_META_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function writeRecentMeta(list) {
+            try { localStorage.setItem(RECENT_META_KEY, JSON.stringify(list)); } catch (e) {}
+        }
+
+        async function pruneRecentCache() {
+            if (typeof caches === 'undefined') return;
+            try {
+                const now = Date.now();
+                let list = readRecentMeta();
+                const keep = [];
+                const remove = [];
+                // Sort newest first
+                list.sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+                let totalBytes = 0;
+                for (const item of list) {
+                    const expired = !item.savedAt || (now - item.savedAt) > RECENT_TTL_MS;
+                    const overCount = keep.length >= RECENT_MAX_DOCS;
+                    const overBytes = totalBytes + (item.size || 0) > RECENT_MAX_BYTES;
+                    if (expired || overCount || overBytes) {
+                        remove.push(item.key);
+                    } else {
+                        keep.push(item);
+                        totalBytes += (item.size || 0);
+                    }
+                }
+                if (remove.length > 0) {
+                    const cache = await caches.open(RECENT_CACHE);
+                    await Promise.all(remove.map(k => cache.delete(k).catch(() => {})));
+                    writeRecentMeta(keep);
+                }
+            } catch (e) {}
+        }
+
+        async function getRecentBlobUrl() {
+            if (typeof caches === 'undefined') return null;
+            try {
+                await pruneRecentCache();
+                const key = getRecentKey();
+                const list = readRecentMeta();
+                const entry = list.find(x => x.key === key);
+                if (!entry || (Date.now() - entry.savedAt) > RECENT_TTL_MS) return null;
+                const cache = await caches.open(RECENT_CACHE);
+                const res = await cache.match(key);
+                if (!res) return null;
+                const blob = await res.blob();
+                if (!blob || !blob.size) return null;
+                return URL.createObjectURL(blob);
+            } catch (e) {
+                return null;
+            }
+        }
+
+        async function storeRecentPdf(doc) {
+            if (typeof caches === 'undefined' || !doc) return;
+            try {
+                const data = await doc.getData();
+                if (!data || !data.byteLength || data.byteLength > 20 * 1024 * 1024) return;
+                const key = getRecentKey();
+                const cache = await caches.open(RECENT_CACHE);
+                await cache.put(key, new Response(data, {
+                    headers: { 'Content-Type': 'application/pdf' }
+                }));
+                const list = readRecentMeta().filter(x => x.key !== key);
+                list.unshift({ key, savedAt: Date.now(), size: data.byteLength });
+                writeRecentMeta(list);
+                await pruneRecentCache();
+            } catch (e) {}
         }
 
         let pdfDoc = null;
@@ -564,6 +648,7 @@
                 // Prefer the copy the reader saved on this device (works offline,
                 // survives renames/moves because it is matched by id, then path).
                 let savedUrl = null;
+                let fromCache = false;
                 if (window.WyOffline && WyOffline.isSupported()) {
                     try {
                         await WyOffline.ready();
@@ -571,9 +656,18 @@
                         if (savedDoc) {
                             loadingText.textContent = 'Opening saved copy...';
                             savedUrl = await WyOffline.getBlobUrl(savedDoc.id);
+                            if (savedUrl) fromCache = true;
                         }
                     } catch (e) {
                         console.warn('Saved copy unavailable, using network:', e);
+                    }
+                }
+
+                if (!savedUrl) {
+                    savedUrl = await getRecentBlobUrl();
+                    if (savedUrl) {
+                        fromCache = true;
+                        loadingText.textContent = 'Opening recent copy...';
                     }
                 }
 
@@ -583,6 +677,8 @@
                         throw new Error('You are offline and this book has not been saved for offline reading.');
                     }
                     loadingText.textContent = 'Connecting to library...';
+                    progressDetails.style.display = 'block';
+                    progressDetails.textContent = 'Opening speed depends on your connection';
                     // Fetch the direct R2 URL with cache-busting version so CORS headers are fresh
                     const res = await fetch(`/api/pdf-url?file=${encodeURIComponent(fileParam)}`);
                     if (!res.ok) throw new Error('Could not resolve file location');
@@ -591,6 +687,22 @@
                     pdfUrl = data.url;
                     loadingText.textContent = 'Opening book...';
                 }
+
+                const slowTimer1 = !fromCache ? setTimeout(() => {
+                    if (!pdfDoc) {
+                        progressDetails.style.display = 'block';
+                        progressDetails.textContent = 'Slow connection detected. Still loading, please wait...';
+                    }
+                }, 8000) : null;
+                const slowTimer2 = !fromCache ? setTimeout(() => {
+                    if (!pdfDoc) {
+                        progressDetails.style.display = 'block';
+                        progressDetails.textContent = 'Taking a little longer than usual. Hang tight...';
+                    }
+                }, 20000) : null;
+
+                let lastLoadedBytes = 0;
+                let lastTotalBytes = 0;
 
                 const loadingTask = pdfjsLib.getDocument({
                     url: pdfUrl,
@@ -601,22 +713,38 @@
 
                 loadingTask.onProgress = (progressData) => {
                     if (progressData.total && progressData.total > 0) {
+                        lastLoadedBytes = progressData.loaded || 0;
+                        lastTotalBytes = progressData.total;
                         progressBarContainer.style.display = 'block';
                         progressDetails.style.display = 'block';
                         const percent = Math.min(Math.round((progressData.loaded / progressData.total) * 100), 100);
                         progressBarFill.style.width = `${percent}%`;
                         loadingText.textContent = `Opening book... ${percent}%`;
-                        progressDetails.textContent = `${formatBytes(progressData.loaded)} / ${formatBytes(progressData.total)}`;
+                        if (!progressDetails.textContent) {
+                            progressDetails.textContent = 'Opening speed depends on your connection';
+                        }
                     }
                 };
 
-                pdfDoc = await loadingTask.promise;
+                try {
+                    pdfDoc = await loadingTask.promise;
+                } finally {
+                    if (slowTimer1) clearTimeout(slowTimer1);
+                    if (slowTimer2) clearTimeout(slowTimer2);
+                }
+
                 progressBarContainer.style.display = 'none';
                 progressDetails.style.display = 'none';
                 totalPagesEl.textContent = pdfDoc.numPages;
                 pageInput.max = pdfDoc.numPages;
 
                 renderPage(pageNum);
+
+                // Secretly cache opened unsaved docs if all bytes were already fetched
+                // or the file is small (<= 8 MB), so reopening later needs no network.
+                if (!fromCache && lastTotalBytes > 0 && (lastLoadedBytes >= lastTotalBytes || lastTotalBytes <= 8 * 1024 * 1024)) {
+                    storeRecentPdf(pdfDoc);
+                }
             } catch (err) {
                 console.error('PDF load error:', err);
                 showError(err.message || 'Failed to load PDF.');
