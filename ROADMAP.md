@@ -291,12 +291,15 @@
   - If two files are genuinely different editions/versions, explicitly label the edition/version in the filename.
 - **Priority:** Medium / Ongoing during Q&A, Zips, Books cleanups, and `npm run ingest`.
 
-### 30. Background Save-Offline & Explicit Cancel (REMINDER)
-- **Problem:** Currently, saving a file for offline cancels if the user navigates to a different page, and there is no official/explicit way for a user to cancel an in-progress save.
+### 30. ✅ Background Save-Offline & Explicit Cancel
+- **Implemented (`5e8fc2e`):** `WyOffline` tracks active saves globally across in-app navigation (`wyoffline:progress` / `wyoffline:changed`) and supports cancelling at any percentage via `AbortController` (`cancelSave`).
+
+### 31. PDF Linearization ("Fast Web View") for Existing & Future PDFs (REMINDER)
+- **Context:** Many existing PDFs (especially scanned-photo papers and books) are non-linearized, forcing PDF.js to download almost the whole file before rendering Page 1 even though `enableRangeRequests: true` and `disableAutoFetch: true` are enabled.
 - **Goal:**
-  - Keep offline saves running in the background across page/route navigation within the app.
-  - Add an explicit cancel button/action for any active offline download/save.
-- **Priority:** Medium / Future `offline-store.js` & UI pass.
+  - Linearize all **future PDFs** automatically during ingestion (`scripts/ingest.mjs`, e.g. via `qpdf --linearize`) without re-compressing or losing scan quality.
+  - Run a one-time batch pass to linearize **existing PDFs** on R2 (`wylibrary-media-1` and `wylibrary-media-2`) so every PDF streams and opens Page 1 first.
+- **Priority:** Medium / Performance & data-saving pass.
 
 ---
 
